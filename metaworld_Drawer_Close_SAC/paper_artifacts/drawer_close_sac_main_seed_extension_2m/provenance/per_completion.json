@@ -1,0 +1,117 @@
+{
+  "finished_utc": "2026-11-29T21:35:02.712763+00:00",
+  "seeds": {
+    "10": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T21:32:32.173004+00:00",
+      "last_write_age_sec": 28.09552836418152,
+      "nonfinite_loss": [],
+      "pid": 831506,
+      "result": {
+        "arm": "per",
+        "auc": 0.10703517587939698,
+        "final_quarter_auc": 0.024,
+        "final_success": 0.0,
+        "hit90_step": 130000,
+        "runtime_seconds": 71319.71848089993,
+        "seed": 10,
+        "steps_per_second": 28.042735481851604,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-29T01:43:22.395685+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "28.043178928989963"
+    },
+    "6": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T21:26:01.768510+00:00",
+      "last_write_age_sec": 12.402477979660034,
+      "nonfinite_loss": [],
+      "pid": 831502,
+      "result": {
+        "arm": "per",
+        "auc": 0.09271356783919597,
+        "final_quarter_auc": 0.022,
+        "final_success": 0.0,
+        "hit90_step": 30000,
+        "runtime_seconds": 70944.9946400132,
+        "seed": 6,
+        "steps_per_second": 28.190854198359382,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-29T01:43:22.394255+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "28.191306803726526"
+    },
+    "7": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T21:29:31.986896+00:00",
+      "last_write_age_sec": 2.628753900527954,
+      "nonfinite_loss": [],
+      "pid": 831503,
+      "result": {
+        "arm": "per",
+        "auc": 0.1706030150753769,
+        "final_quarter_auc": 0.021,
+        "final_success": 0.0,
+        "hit90_step": 60000,
+        "runtime_seconds": 71165.02431586059,
+        "seed": 7,
+        "steps_per_second": 28.103693060275663,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-29T01:43:22.394728+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "28.10414913941688"
+    },
+    "8": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T21:33:02.352017+00:00",
+      "last_write_age_sec": 4.571086883544922,
+      "nonfinite_loss": [],
+      "pid": 831504,
+      "result": {
+        "arm": "per",
+        "auc": 0.12135678391959799,
+        "final_quarter_auc": 0.11,
+        "final_success": 0.0,
+        "hit90_step": 40000,
+        "runtime_seconds": 71373.43960579112,
+        "seed": 8,
+        "steps_per_second": 28.021628368289026,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-29T01:43:22.395070+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "28.02207951116914"
+    },
+    "9": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T21:35:02.532397+00:00",
+      "last_write_age_sec": 30.412657260894775,
+      "nonfinite_loss": [],
+      "pid": 831505,
+      "result": {
+        "arm": "per",
+        "auc": 0.1551507537688442,
+        "final_quarter_auc": 0.1585,
+        "final_success": 0.15,
+        "hit90_step": 160000,
+        "runtime_seconds": 71467.80811115727,
+        "seed": 9,
+        "steps_per_second": 27.984627664658543,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-29T01:43:22.395364+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "27.985096263778495"
+    }
+  },
+  "started_utc": "2026-11-29T01:43:22.392801+00:00",
+  "status": "completed"
+}

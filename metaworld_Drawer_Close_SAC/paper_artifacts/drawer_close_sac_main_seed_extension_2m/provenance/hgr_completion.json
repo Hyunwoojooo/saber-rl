@@ -1,0 +1,117 @@
+{
+  "finished_utc": "2026-11-29T01:43:22.373629+00:00",
+  "seeds": {
+    "10": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:43:22.169299+00:00",
+      "last_write_age_sec": 28.36870551109314,
+      "nonfinite_loss": [],
+      "pid": 306844,
+      "result": {
+        "arm": "hgr",
+        "auc": 0.01407035175879397,
+        "final_quarter_auc": 0.009,
+        "final_success": 0.0,
+        "hit90_step": null,
+        "runtime_seconds": 167605.15391459223,
+        "seed": 10,
+        "steps_per_second": 11.932807275241396,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-27T03:09:27.553615+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "11.932949886557424"
+    },
+    "6": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:40:21.748508+00:00",
+      "last_write_age_sec": 18.478955268859863,
+      "nonfinite_loss": [],
+      "pid": 306840,
+      "result": {
+        "arm": "hgr",
+        "auc": 0.19195979899497487,
+        "final_quarter_auc": 0.0345,
+        "final_success": 0.0,
+        "hit90_step": 30000,
+        "runtime_seconds": 167434.55835547904,
+        "seed": 6,
+        "steps_per_second": 11.944965362251054,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-27T03:09:27.552175+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "11.945104387055592"
+    },
+    "7": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:38:21.534116+00:00",
+      "last_write_age_sec": 31.945638418197632,
+      "nonfinite_loss": [],
+      "pid": 306841,
+      "result": {
+        "arm": "hgr",
+        "auc": 0.11507537688442211,
+        "final_quarter_auc": 0.025,
+        "final_success": 0.0,
+        "hit90_step": 60000,
+        "runtime_seconds": 167300.9466224392,
+        "seed": 7,
+        "steps_per_second": 11.954504982649935,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-27T03:09:27.552725+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "11.95464836342846"
+    },
+    "8": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:37:51.261509+00:00",
+      "last_write_age_sec": 26.489023208618164,
+      "nonfinite_loss": [],
+      "pid": 306842,
+      "result": {
+        "arm": "hgr",
+        "auc": 0.04648241206030151,
+        "final_quarter_auc": 0.008,
+        "final_success": 0.0,
+        "hit90_step": 60000,
+        "runtime_seconds": 167276.02931380086,
+        "seed": 8,
+        "steps_per_second": 11.95628571651535,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-27T03:09:27.553044+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "11.956419804497388"
+    },
+    "9": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:43:21.962435+00:00",
+      "last_write_age_sec": 16.42581057548523,
+      "nonfinite_loss": [],
+      "pid": 306843,
+      "result": {
+        "arm": "hgr",
+        "auc": 0.8133165829145729,
+        "final_quarter_auc": 0.998,
+        "final_success": 1.0,
+        "hit90_step": 30000,
+        "runtime_seconds": 167616.83589787316,
+        "seed": 9,
+        "steps_per_second": 11.931975623371002,
+        "total_updates": 1995001
+      },
+      "started_utc": "2026-11-27T03:09:27.553330+00:00",
+      "status": "completed",
+      "step": 2000000,
+      "steps_per_sec": "11.93211434172642"
+    }
+  },
+  "started_utc": "2026-11-27T03:09:27.550230+00:00",
+  "status": "completed"
+}

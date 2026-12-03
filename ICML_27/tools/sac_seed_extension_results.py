@@ -151,8 +151,8 @@ def products(root, *, task="drawer_open"):
     methods = provenance["published_methods"]
     if methods not in (["her"], ["her", "saber"], ["her", "saber", "hgr"], ["her", "saber", "hgr", "per"]):
         raise ValueError("Unexpected publication scope")
-    if task == "drawer_close" and methods not in (["her"], ["her", "saber"]):
-        raise ValueError("This DrawerClose publication is restricted to completed HER and SABER cohorts")
+    if task == "drawer_close" and methods == ["her", "saber", "hgr"]:
+        raise ValueError("Publish the completed DrawerClose HGR and PER cohorts together")
     assert_close(provenance["sources"], source_directories(methods))
     states = {m: read(root / f"provenance/{m}_completion.json") for m in methods}
     for state in states.values():
@@ -316,12 +316,14 @@ def comparison_readme(report, provenance):
     has_hgr = "hgr" in report["published_methods"]
     has_per = "per" in report["published_methods"]
     if has_per:
-        lines = ["# DrawerOpen SAC: Completed HER, SABER, HGR and PER Seed Extensions", "",
+        lines = [f"# {task_label} SAC: Completed HER, SABER, HGR and PER Seed Extensions", "",
                  f"Published snapshot: **{provenance['exported_utc']}**.",
                  f"PER seeds 6-10 and the four-method queue completed on **{provenance['per_finished_utc']}**.", "",
                  "**All twenty new runs are complete:** HER, SABER, HGR and PER each have seeds 6-10 at 2M steps,",
                  "plus twenty retained historical seed-level references (1-5). No incomplete or selectively chosen seeds are included.",
-                 "This update adds only five new PER executions. Previously published HER/SABER/HGR run files are unchanged.", ""]
+                 ("This update adds ten completed HGR and PER executions. Previously published HER/SABER run files are unchanged."
+                  if is_close else
+                  "This update adds only five new PER executions. Previously published HER/SABER/HGR run files are unchanged."), ""]
     elif has_hgr:
         lines = ["# DrawerOpen SAC: HER, SABER and HGR Seed Extensions", "",
                  f"Published snapshot: **{provenance['exported_utc']}**.",
@@ -390,10 +392,24 @@ def comparison_readme(report, provenance):
     lines += ["All zero/low-success seeds are retained. Do not pool the historical, extension and combined summaries as independent cohorts.",
               ("The twenty" if has_per else "The fifteen" if has_hgr else "The ten") +
               f" historical references overlap the [original five-seed artifact](../{task}_sac_her_saber_hgr_per_2m/README.md).",
+              "The new baselines are HGR and PER seeds 6-10; their seeds 1-5 are retained historical references." if is_close and has_per else
               "Only five new PER executions are added by this update; HER/SABER/HGR results are preserved, not additional executions." if has_per else
               "Only five new HGR executions are added by this update; HER/SABER results are preserved, not additional executions." if has_hgr else
               "Only five new SABER executions are added by this update; the previously published HER runs are not new executions."]
-    if has_hgr:
+    if is_close and has_per:
+        per_by_cohort = {r["cohort"]: r["auc_mean"] for r in report["aggregates"] if r["method"] == "per"}
+        lines += ["", f"PER-full mean AUC is {per_by_cohort['historical_1_5']:.6f} on seeds 1-5 and "
+                  f"{per_by_cohort['extension_6_10']:.6f} on seeds 6-10. The pooled mean is "
+                  f"{per_by_cohort['pooled_1_10']:.6f}; the two seed groups need not have the same ordering."]
+        hgr = report["baseline_comparisons"]["saber_minus_hgr"]["pooled_1_10"]["auc"]
+        if hgr["ci95"][1] < 0 <= hgr["ci_bonferroni_three"][1]:
+            lines += ["The pooled SABER-minus-HGR pointwise 95% interval is below zero, but the "
+                      "three-comparison-adjusted interval includes zero."]
+        pooled_contrasts = [cohorts["pooled_1_10"]["auc"] for cohorts in comparison_groups(report).values()]
+        if all(c["ci_bonferroni_three"][0] <= 0 <= c["ci_bonferroni_three"][1] for c in pooled_contrasts):
+            lines += ["All three pooled adjusted intervals include zero. The mean ordering does not "
+                      "establish superiority or equivalence, or identify a cause for the differences."]
+    elif has_hgr:
         hgr = next(r for r in report["aggregates"] if r["cohort"] == "pooled_1_10" and r["method"] == "hgr")
         contrast = report["baseline_comparisons"]["saber_minus_hgr"]["pooled_1_10"]["auc"]
         lines += ["", f"HGR pooled AUC is {hgr['auc_mean']:.6f} +/- {hgr['auc_sd']:.6f}, with final success 1.0 in all ten runs.",
@@ -402,7 +418,7 @@ def comparison_readme(report, provenance):
                   "favor HGR in this DrawerOpen-SAC cohort, without an adjusted superiority or causal mechanism claim.",
                   "SABER AUC is higher in five paired seeds and lower in five; its failed seeds contribute large negative differences.",
                   "This is not evidence of a code defect or a general explanation of SAC behavior. Such causes require separate diagnostics."]
-    if has_per:
+    if has_per and not is_close:
         per = next(r for r in report["aggregates"] if r["cohort"] == "pooled_1_10" and r["method"] == "per")
         contrast = report["baseline_comparisons"]["saber_minus_per"]["pooled_1_10"]["auc"]
         lines += ["", f"PER pooled AUC is {per['auc_mean']:.6f} +/- {per['auc_sd']:.6f}, with final success 1.0 in all ten runs.",
@@ -591,9 +607,12 @@ def append_method(workspace, method, repo=REPO, *, task="drawer_open"):
     if method not in previous_methods:
         raise ValueError("Only explicit SABER, HGR or PER appends are authorized")
     if task == "drawer_close" and method != "saber":
-        raise ValueError("This DrawerClose append is restricted to the completed SABER cohort")
-    previous = previous_methods[method]
-    methods = previous + [method]
+        raise ValueError("Use append-drawerclose-baselines for the completed HGR and PER cohorts")
+    return _append_completed(workspace, previous_methods[method], (method,), repo, task=task)
+
+
+def _append_completed(workspace, previous, additions, repo, *, task):
+    methods = previous + list(additions)
     workspace, repo = workspace.resolve(), repo.resolve()
     experiment, artifact = PUBLICATIONS[task]
     root, origin = repo / artifact, within(workspace, experiment)
@@ -607,9 +626,10 @@ def append_method(workspace, method, repo=REPO, *, task="drawer_open"):
     protected.update({p: sha(root / p) for p in ["protocol.json", *[
         f"provenance/{arm}_completion.json" for arm in previous]]})
     queue = read(origin / "outputs/queue_status.json")
-    state = queue["arms"][method]
-    require_complete(state)
-    if method == "per":
+    states = {method: queue["arms"][method] for method in additions}
+    for state in states.values():
+        require_complete(state)
+    if "per" in states:
         assert_close(queue["status"], "completed")
         assert_close(queue["current_arm"], None)
     assert_close(queue["protocol"], read(root / "protocol.json"))
@@ -632,26 +652,31 @@ def append_method(workspace, method, repo=REPO, *, task="drawer_open"):
     assert_close(sha(path), approval["expected_configs_sha256"])
     expected = read(root / "provenance/expected_configs.json")
     for key, value in read(path).items():
-        if key.startswith(method + ":"):
+        arm = key.split(":", 1)[0]
+        if arm in states:
             expected[key] = scrub(value, workspace)
-        elif key.split(":", 1)[0] in previous:
+        elif arm in previous:
             assert_close(expected[key], scrub(value, workspace))
-    entries, rows = export_method(workspace, repo, root, origin, method, state, task=task)
     old_rows = read(root / "reference_report.json")["runs"]
-    provenance["runs"].extend(entries)
+    rows = []
+    for method, state in states.items():
+        entries, method_rows = export_method(workspace, repo, root, origin, method, state, task=task)
+        rows.extend(method_rows)
+        provenance["runs"].extend(entries)
+        provenance[f"{method}_finished_utc"] = state["finished_utc"]
+        write_json(root / f"provenance/{method}_completion.json", scrub(state, workspace))
     provenance[f"{previous[-1]}_publication_utc"] = provenance["exported_utc"]
     provenance["exported_utc"] = datetime.now(timezone.utc).isoformat()
-    provenance[f"{method}_finished_utc"] = state["finished_utc"]
     provenance["published_methods"] = methods
     provenance["sources"] = source_directories(methods)
     provenance["source_files_sha256"] = sources
-    provenance["omitted"] = (["new PER results" if method == "hgr" else "new HGR/PER results"]
-                             if method != "per" else []) + ["CPU pilot", "checkpoints", "replay buffers", "full training logs"]
+    omitted_results = (["new HGR/PER results"] if "hgr" not in methods else
+                       ["new PER results"] if "per" not in methods else [])
+    provenance["omitted"] = omitted_results + ["CPU pilot", "checkpoints", "replay buffers", "full training logs"]
     environment = read(origin / "outputs/validation/environment.json")
     environment["historical_checks"] = [r for r in environment["historical_checks"] if r["arm"] in methods]
     write_json(root / "provenance/environment.json", environment)
     write_json(root / "provenance/expected_configs.json", expected)
-    write_json(root / f"provenance/{method}_completion.json", scrub(state, workspace))
     write_json(root / "provenance.json", provenance)
     report = summarize(old_rows + rows, methods, task=task)
     write_json(root / "reference_report.json", report)
@@ -675,6 +700,10 @@ def append_per(workspace, repo=REPO):
     return append_method(workspace, "per", repo)
 
 
+def append_drawerclose_baselines(workspace, repo=REPO):
+    return _append_completed(workspace, ["her", "saber"], ("hgr", "per"), repo, task="drawer_close")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -686,6 +715,7 @@ if __name__ == "__main__":
     saber.add_argument("--task", choices=PUBLICATIONS, default="drawer_open")
     commands.add_parser("append-hgr").add_argument("--workspace", type=Path, required=True)
     commands.add_parser("append-per").add_argument("--workspace", type=Path, required=True)
+    commands.add_parser("append-drawerclose-baselines").add_argument("--workspace", type=Path, required=True)
     commands.add_parser("verify").add_argument("--task", choices=PUBLICATIONS, default="drawer_open")
     args = parser.parse_args()
     if args.command == "export":
@@ -696,6 +726,8 @@ if __name__ == "__main__":
         result = append_hgr(args.workspace)
     elif args.command == "append-per":
         result = append_per(args.workspace)
+    elif args.command == "append-drawerclose-baselines":
+        result = append_drawerclose_baselines(args.workspace)
     else:
         result = verify(task=args.task)
     print(json.dumps(result, indent=2))

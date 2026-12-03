@@ -4,11 +4,14 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from sac_seed_extension_results import (
-    BASELINE_SOURCE, SOURCE, LOSS_FIELDS, METRICS, append_method, comparison_groups, make_readme,
+    BASELINE_SOURCE, SOURCE, LOSS_FIELDS, METRICS, PUBLICATIONS, append_drawerclose_baselines,
+    append_method, comparison_groups, make_readme,
     require_complete, require_complete_her, scan_training_csv, source_directories, summarize,
 )
+from export_local_experiments import write_json
 from sac_results import curve
 
 
@@ -106,10 +109,43 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("DrawerOpen", text)
         self.assertNotIn("0.700 and Hit90 coverage 7/10", text)
 
-    def test_drawerclose_append_does_not_enable_hgr_or_per(self):
+    def test_drawerclose_baselines_cannot_be_appended_separately(self):
         for method in ("hgr", "per"):
-            with self.subTest(method=method), self.assertRaisesRegex(ValueError, "SABER cohort"):
+            with self.subTest(method=method), self.assertRaisesRegex(ValueError, "append-drawerclose-baselines"):
                 append_method(Path("/nonexistent"), method, task="drawer_close")
+
+    def test_drawerclose_joint_append_checks_both_methods_before_export(self):
+        experiment, artifact = PUBLICATIONS["drawer_close"]
+        with tempfile.TemporaryDirectory() as folder:
+            workspace = Path(folder) / "workspace"
+            repo = Path(folder) / "publication"
+            root = repo / artifact
+            write_json(root / "provenance.json", {"published_methods": ["her", "saber"]})
+            for name in ("protocol.json", "provenance/her_completion.json", "provenance/saber_completion.json"):
+                write_json(root / name, {})
+            per = completed()
+            per["seeds"]["9"]["status"] = "running"
+            write_json(workspace / experiment / "outputs/queue_status.json",
+                       {"status": "completed", "current_arm": None, "arms": {"hgr": completed(), "per": per}})
+            with patch("sac_seed_extension_results.verify"), patch("sac_seed_extension_results.export_method") as exporter:
+                with self.assertRaisesRegex(ValueError, "Invalid completion record"):
+                    append_drawerclose_baselines(workspace, repo)
+                exporter.assert_not_called()
+
+    def test_drawerclose_four_method_readme_uses_drawerclose_results(self):
+        methods = ("her", "saber", "hgr", "per")
+        values = [row for method in methods for row in rows(method)]
+        for row in values:
+            if row["method"] == "per":
+                row["auc"] = 0.4 if row["seed"] <= 5 else 0.1
+        report = summarize(values, methods, task="drawer_close")
+        text = make_readme(report, {"exported_utc": "2026-12-03", "per_finished_utc": "2026-11-29"}, {})
+        self.assertIn("# DrawerClose SAC: Completed HER, SABER, HGR and PER", text)
+        self.assertIn("ten completed HGR and PER executions", text)
+        self.assertIn("0.400000 on seeds 1-5 and 0.100000 on seeds 6-10", text)
+        self.assertIn("The pooled mean is 0.250000", text)
+        self.assertNotIn("DrawerOpen", text)
+        self.assertNotIn("final success 1.0 in all ten runs", text)
 
     def test_missing_or_duplicate_saber_seed_rejected(self):
         values = rows() + rows("saber")

@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "finished_utc": "2026-11-29T21:35:02.532397+00:00",
+  "last_write_age_sec": 30.412657260894775,
+  "nonfinite_loss": [],
+  "pid": 831505,
+  "result": {
+    "arm": "per",
+    "auc": 0.1551507537688442,
+    "final_quarter_auc": 0.1585,
+    "final_success": 0.15,
+    "hit90_step": 160000,
+    "runtime_seconds": 71467.80811115727,
+    "seed": 9,
+    "steps_per_second": 27.984627664658543,
+    "total_updates": 1995001
+  },
+  "started_utc": "2026-11-29T01:43:22.395364+00:00",
+  "status": "completed",
+  "step": 2000000,
+  "steps_per_sec": "27.985096263778495"
+}

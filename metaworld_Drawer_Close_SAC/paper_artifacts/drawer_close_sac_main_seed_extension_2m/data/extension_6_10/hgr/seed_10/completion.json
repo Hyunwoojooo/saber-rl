@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "finished_utc": "2026-11-29T01:43:22.169299+00:00",
+  "last_write_age_sec": 28.36870551109314,
+  "nonfinite_loss": [],
+  "pid": 306844,
+  "result": {
+    "arm": "hgr",
+    "auc": 0.01407035175879397,
+    "final_quarter_auc": 0.009,
+    "final_success": 0.0,
+    "hit90_step": null,
+    "runtime_seconds": 167605.15391459223,
+    "seed": 10,
+    "steps_per_second": 11.932807275241396,
+    "total_updates": 1995001
+  },
+  "started_utc": "2026-11-27T03:09:27.553615+00:00",
+  "status": "completed",
+  "step": 2000000,
+  "steps_per_sec": "11.932949886557424"
+}
