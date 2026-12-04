@@ -1,0 +1,147 @@
+/* Palette: ink #1B2440, paper #F7F4EC, card #FFFDF8, soft ink #47506A,
+   orange fill #F0763A, orange text #B23A0A, blue #1F5FA8 */
+
+body { font-family: 'Noto Sans KR', Arial, sans-serif; color: #1B2440; }
+
+section {
+  padding: 128px;
+  background: #F7F4EC;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+h1 { font-family: 'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-size: 120px; font-weight: 400; line-height: 1.12; }
+h2 { font-family: 'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-size: 64px; font-weight: 400; line-height: 1.15; }
+h3 { font-family: 'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-size: 44px; font-weight: 400; line-height: 1.25; }
+p { font-size: 32px; line-height: 1.45; }
+
+/* text roles */
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 2px; line-height: 1.45; color: #B23A0A; }
+.body { font-size: 32px; line-height: 1.45; color: #47506A; }
+.small { font-size: 24px; line-height: 1.45; color: #47506A; }
+.lead { font-size: 44px; font-weight: 700; line-height: 1.35; color: #1B2440; }
+.tag { font-size: 24px; font-weight: 700; line-height: 1.45; color: #1B2440; }
+.tag-blue { font-size: 24px; font-weight: 700; line-height: 1.45; color: #1F5FA8; }
+.tag-orange { font-size: 24px; font-weight: 700; line-height: 1.45; color: #B23A0A; }
+
+/* arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.in { animation: rise 0.5s ease-out both; animation-delay: calc(var(--i) * 140ms); }
+
+/* shared blocks */
+.head { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  flex: 1;
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.callout {
+  border-left: 8px solid #F0763A;
+  padding: 8px 0 8px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pair { display: flex; gap: 48px; }
+
+.pill-fail {
+  align-self: flex-start;
+  font-size: 32px; font-weight: 700; line-height: 1.45;
+  padding: 10px 28px; border-radius: 40px;
+  background: #E4DECF; color: #1B2440;
+}
+.pill-ok {
+  align-self: flex-start;
+  font-size: 32px; font-weight: 700; line-height: 1.45;
+  padding: 10px 28px; border-radius: 40px;
+  background: #F0763A; color: #1B2440;
+}
+
+/* cover */
+.cover { background: #1B2440; color: #F7F4EC; justify-content: space-between; }
+.cover-kicker { font-size: 24px; font-weight: 700; letter-spacing: 2px; line-height: 1.45; color: #FF9A62; }
+.cover-main { display: flex; flex-direction: column; gap: 32px; }
+.cover-sub { font-size: 44px; font-weight: 500; line-height: 1.35; color: #F7F4EC; }
+.cover-foot { display: flex; justify-content: space-between; align-items: center; }
+.cover-meta { font-size: 32px; line-height: 1.45; color: #C9CFE0; }
+.motif { display: flex; gap: 20px; align-items: center; }
+.motif-dot { width: 28px; height: 28px; background: #46548A; }
+.motif-goal { width: 48px; height: 48px; background: #F0763A; }
+
+/* 01 trial and error */
+.steps { display: flex; gap: 20px; }
+.num {
+  align-self: flex-start;
+  width: 56px; height: 56px; line-height: 56px;
+  text-align: center; border-radius: 28px;
+  background: #1B2440; color: #F7F4EC;
+  font-size: 32px; font-weight: 700;
+}
+.link { align-self: center; flex: none; color: #47506A; border-width: 4px; }
+
+/* 02 HER */
+.track { position: relative; width: 720px; height: 140px; }
+.track-label { position: absolute; top: 84px; font-size: 24px; line-height: 1.45; text-align: center; color: #47506A; }
+.track-label-new { position: absolute; top: 84px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #B23A0A; }
+
+/* 03 actor and critic */
+.duo { display: flex; gap: 24px; }
+.mid { width: 200px; flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+
+/* statement */
+.statement { background: #F0763A; color: #1B2440; justify-content: center; gap: 40px; }
+.kicker { font-size: 24px; font-weight: 700; letter-spacing: 2px; line-height: 1.45; color: #1B2440; }
+
+/* 04 the rule */
+.legend { display: flex; gap: 48px; align-items: center; }
+.key { display: flex; gap: 12px; align-items: center; }
+.sw-on { width: 28px; height: 28px; border-radius: 6px; background: #1B2440; flex: none; }
+.sw-off { width: 28px; height: 28px; border-radius: 6px; background: #E4DECF; flex: none; }
+.sw-now { width: 28px; height: 28px; border-radius: 6px; background: #FFFDF8; border: 5px solid #F0763A; box-sizing: border-box; flex: none; }
+
+.case { display: flex; gap: 40px; align-items: center; }
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, 52px);
+  grid-template-rows: repeat(5, 52px);
+  gap: 6px;
+  flex: none;
+}
+.c { background: #E4DECF; border-radius: 8px; }
+.on { background: #1B2440; border-radius: 8px; }
+.now-on { background: #1B2440; border: 6px solid #F0763A; border-radius: 8px; box-sizing: border-box; }
+.now-off { background: #FFFDF8; border: 6px solid #F0763A; border-radius: 8px; box-sizing: border-box; }
+.verdict { display: flex; flex-direction: column; gap: 8px; }
+.big-orange { font-family: 'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-size: 120px; line-height: 1.1; color: #B23A0A; }
+.big-ink { font-family: 'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-size: 120px; line-height: 1.1; color: #1B2440; }
+
+/* 05 result */
+.split { display: flex; gap: 64px; }
+.chart-card {
+  width: 600px; flex: none;
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.chart { display: flex; gap: 72px; justify-content: center; align-items: flex-end; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bar-track { height: 280px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; }
+.val { font-size: 44px; font-weight: 700; line-height: 1.2; color: #1B2440; }
+.bar-her { width: 150px; border-radius: 8px; background: #47506A; }
+.bar-saber { width: 150px; border-radius: 8px; background: #F0763A; }
+.center { text-align: center; }
+.points { flex: 1; display: flex; flex-direction: column; gap: 36px; }
+.point { display: flex; flex-direction: column; gap: 8px; }
