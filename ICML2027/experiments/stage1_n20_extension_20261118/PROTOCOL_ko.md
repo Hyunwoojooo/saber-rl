@@ -131,3 +131,11 @@ Drawer 조건은 이 PC에서 실행 시간을 측정한 뒤 다음 묶음으로
 - 기존 기록의 실행 시간은 HER 11.2시간(5개 동시)이다. 이 PC에서 18개를 동시에 돌릴 때의 시간은 재지 않았다.
 
 **실행 순서 (2026-11-25):** FPP TD3 target 검정(`../fpp_td3_target_pessimism_20261125/`) → DrawerOpen TD3 → DrawerClose DDPG. 앞 묶음에 새로 시작할 실행이 없어지면 다음 묶음이 빈자리를 채운다(`launch.py run --after`).
+
+## 10. 대기 launcher 재시작 (2026-11-30, DrawerOpen TD3·DrawerClose DDPG 실행 시작 전)
+
+- 2026-11-27 11:40 UTC에 커널 OOM killer가 사용자 세션을 종료했다. 원인은 같은 날 06:43 UTC에 다시 켜진 vLLM 컨테이너(약 76 GB)다. 경위는 `../fpp_td3_target_pessimism_20261125/PROTOCOL_ko.md` 7절에 있다.
+- 이 폴더의 두 launcher(DrawerOpen TD3, DrawerClose DDPG)는 앞 실험을 기다리던 중에 죽었다. 두 조건의 실행은 하나도 시작하지 않았으므로 버린 실행이 없다.
+- 11-30 08:50 UTC에 같은 순서로 다시 걸었다. 새 `launch_metadata_*.json`의 명령 40개와 코드 hash가 11-25 기록과 같은 것을 확인했다. 11-25의 기록은 `superseded_launch_metadata_*_20261125.json`으로 남겼다.
+- 달라진 것은 동시 실행 수뿐이다. vLLM이 켜져 있는 동안은 상한 9, 새 실행을 시작하는 최소 여유 메모리 12 GB로 둔다(`--max-total 9 --min-available-gb 12`). `outputs/MAX_TOTAL` 파일에 정수를 쓰면 실행 중에 상한을 바꿀 수 있다. 학습 코드, 명령, seed, 분석 규칙은 그대로다.
+- **11-30 09:01 UTC 추가.** 사용자 결정으로 vLLM 컨테이너를 껐고, `outputs/MAX_TOTAL`에 18을 써서 이 폴더 launcher의 상한도 18로 올렸다. 최소 여유 메모리 12 GB는 그대로 둔다.

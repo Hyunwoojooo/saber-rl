@@ -8,6 +8,10 @@ only the allowed seed list is widened in memory and the output root is redirecte
   .venv/bin/python <this dir>/launch.py run  --cells fpp_ddpg fpp_sac --max-total 14
   .venv/bin/python <this dir>/launch.py status
 
+Planned interruption (reboot) of the Drawer DDPG / TD3 cells, whose trainer can resume from checkpoint.pt:
+  .venv/bin/python <this dir>/launch.py pause   --cells draweropen_td3      # stop launchers and trainers, check checkpoints
+  .venv/bin/python <this dir>/launch.py run     --cells draweropen_td3 --resume-interrupted outputs/interrupted_<stamp>.json
+
 Scheduling: one launcher per call; before starting a job it counts every training process on the
 machine (any launcher, any project) and checks MemAvailable, so several launchers share one cap.
 A failed run is recorded and never retried; no new jobs start after a failure in the same launcher.
@@ -15,6 +19,7 @@ A failed run is recorded and never retried; no new jobs start after a failure in
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import importlib.util
 import inspect
@@ -36,6 +41,7 @@ OUT = HERE / "outputs"
 THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMBA_NUM_THREADS")
 MIN_AVAILABLE_GB = 8.0
 TRAINER_PATTERN = "train_.*_lite_v0.py"     # every SABER-family trainer on this machine
+LAUNCHER_PATTERN = f"{HERE.name}/launch.py run"
 
 SOURCES = HERE / "sources"            # Drawer sources extracted from origin/main 5facb92 (templates/SOURCE_COMMIT)
 # cell -> arm -> (package folder or Drawer spec, expected hours per run used only for ordering longest-first)
@@ -137,12 +143,109 @@ def mem_available_gb() -> float:
     return 0.0
 
 
+def cap(a) -> int:
+    # outputs/MAX_TOTAL (one integer) overrides --max-total while the launcher is running
+    try:
+        return int((OUT / "MAX_TOTAL").read_text().strip())
+    except (OSError, ValueError):
+        return a.max_total
+
+
 def child_env(src: Path, threads: int) -> dict:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(src)
     for v in THREAD_VARS:
         env[v] = str(threads)
     return env
+
+
+def run_key(c: str, arm: str, s: int) -> str:
+    return f"{c}/{arm}/s{s}"
+
+
+CKPT_STEP = "import sys, torch; print(int(torch.load(sys.argv[1], map_location='cpu', weights_only=False)['global_step']))"
+
+
+def checkpoint_step(path: Path) -> int | None:
+    r = subprocess.run([str(PYTHON), "-c", CKPT_STEP, str(path)], capture_output=True, text=True)
+    return int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else None
+
+
+def trainer_pids(d: Path) -> list[int]:
+    """Processes whose argv has --output_root <d.parent> and --run_name <d.name>."""
+    out = []
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            argv = (proc / "cmdline").read_bytes().decode(errors="replace").split("\0")
+        except OSError:
+            continue
+        def val(flag):
+            return argv[argv.index(flag) + 1] if flag in argv[:-1] else None
+        if val("--output_root") == str(d.parent) and val("--run_name") == d.name:
+            out.append(int(proc.name))
+    return out
+
+
+def cmd_pause(a) -> None:
+    """Stop this folder's launchers, then the unfinished trainers of the given cells, and record where each can resume."""
+    stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+    subprocess.run(["pkill", "-TERM", "-f", LAUNCHER_PATTERN])                    # launchers first: nothing new starts
+    time.sleep(3)
+    runs = {}
+    for c, arm, s in jobs(a.cells):
+        if not isinstance(CELLS[c][arm][0], dict) or CELLS[c][arm][0]["kind"] not in ARGV_TRAINER:
+            continue
+        _, d = build(c, arm, s, "cuda")
+        if d.exists() and not (d / "summary.json").exists():
+            runs[run_key(c, arm, s)] = d
+    for k, d in runs.items():
+        ck = d / "checkpoint.pt"
+        while ck.exists() and time.time() - ck.stat().st_mtime < 30:               # never kill during a checkpoint write
+            time.sleep(5)
+        for pid in trainer_pids(d):
+            os.kill(pid, 9)
+    time.sleep(5)
+    plan = {}
+    for k, d in runs.items():
+        cands = [d / "checkpoint.pt"] + sorted(d.glob("checkpoint_step_*.pt"), key=lambda f: -int(f.stem.rsplit("_", 1)[1]))
+        for ck in cands:
+            step = checkpoint_step(ck) if ck.exists() else None
+            if step is not None:
+                plan[k] = dict(run_dir=str(d), checkpoint=str(ck), step=step)
+                break
+        else:
+            plan[k] = dict(run_dir=str(d), checkpoint=None, step=None)
+        print(k, plan[k]["step"], Path(plan[k]["checkpoint"]).name if plan[k]["checkpoint"] else "NO LOADABLE CHECKPOINT", flush=True)
+    out = OUT / f"interrupted_{stamp}.json"
+    out.write_text(json.dumps(dict(stamp=stamp, cells=a.cells, runs=plan), indent=2) + "\n")
+    left = subprocess.run(["pgrep", "-fc", TRAINER_PATTERN], capture_output=True, text=True).stdout.strip()
+    print(f"wrote {out.relative_to(HERE)}; {len(plan)} interrupted runs; trainers still on machine: {left}")
+
+
+def prepare_resume(info: dict, stamp: str) -> list[str]:
+    """Drop the log rows written after the checkpoint (they belong to the abandoned continuation) and return the extra argv."""
+    d, step = Path(info["run_dir"]), int(info["step"])
+    keep = d / f"metrics_at_interrupt_{stamp}"
+    if not keep.with_suffix(".csv").exists():
+        os.replace(d / "metrics.csv", keep.with_suffix(".csv"))
+        with keep.with_suffix(".csv").open() as src, (d / "metrics.csv").open("w") as dst:
+            header = src.readline()
+            dst.write(header)
+            col = next(csv.reader([header])).index("step")
+            for line in src:
+                if int(float(next(csv.reader([line]))[col])) <= step:
+                    dst.write(line)
+        os.replace(d / "metrics.jsonl", keep.with_suffix(".jsonl"))
+        with keep.with_suffix(".jsonl").open() as src, (d / "metrics.jsonl").open("w") as dst:
+            for line in src:
+                if int(float(json.loads(line)["step"])) <= step:
+                    dst.write(line)
+    extra = ["--resume"]
+    if Path(info["checkpoint"]).name != "checkpoint.pt":
+        extra += ["--resume_path", info["checkpoint"]]
+    return extra
 
 
 def cmd_plan(a) -> None:
@@ -155,7 +258,21 @@ def cmd_plan(a) -> None:
 
 
 def cmd_run(a) -> None:
-    todo, adopted = jobs(a.cells), {}
+    todo, adopted, resume, kept = jobs(a.cells), {}, {}, []
+    stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+    if a.resume_interrupted:
+        # continue after `pause`: finished runs are kept, interrupted runs restart from their checkpoint with --resume
+        plan = json.loads(Path(a.resume_interrupted).read_text())["runs"]
+        for job in list(todo):
+            _, d = build(*job, a.device)
+            k = run_key(*job)
+            if (d / "summary.json").exists():
+                todo.remove(job)
+                kept.append(k)
+            elif d.exists():
+                if k not in plan or plan[k]["step"] is None:
+                    raise SystemExit(f"no resume point recorded for existing run: {d}")
+                resume[k] = plan[k]
     if a.adopt_existing:
         # take over from a stopped launcher: runs whose folder exists are never restarted; they are
         # watched until summary.json appears (done) or their process is gone without it (failed)
@@ -166,13 +283,14 @@ def cmd_run(a) -> None:
                 adopted["/".join((job[0], job[1], f"s{job[2]}"))] = d
     for c, arm, s in todo:
         _, d = build(c, arm, s, a.device)
-        if d.exists():
+        if d.exists() and run_key(c, arm, s) not in resume:
             raise SystemExit(f"Refusing to overwrite existing run: {d}")
     tag = "_".join(a.cells) + ("_adopt" if a.adopt_existing else "")
     logs = OUT / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     meta = dict(started=datetime.now().isoformat(timespec="seconds"), cells=a.cells, device=a.device, threads=a.threads,
-                max_total=a.max_total, min_available_gb=MIN_AVAILABLE_GB, seeds=list(SEEDS), adopted=sorted(adopted),
+                max_total=a.max_total, min_available_gb=a.min_available_gb, seeds=list(SEEDS), adopted=sorted(adopted),
+                kept=kept, resumed={k: dict(step=v["step"], checkpoint=v["checkpoint"]) for k, v in resume.items()},
                 git=subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip(),
                 packages={f"{c}/{arm}": dict(code=str(code_dir(c, arm).relative_to(REPO)), code_sha256=tree_sha256(code_dir(c, arm)))
                           for c in a.cells for arm in CELLS[c]},
@@ -181,7 +299,8 @@ def cmd_run(a) -> None:
     (OUT / f"launch_metadata_{tag}.json").write_text(json.dumps(meta, indent=2) + "\n")
     if not (OUT / "pip_freeze.txt").exists():
         (OUT / "pip_freeze.txt").write_text(subprocess.run([str(PYTHON), "-m", "pip", "freeze"], capture_output=True, text=True).stdout)
-    pending, running, failed, done = list(todo), {}, [], []
+    pending, running, failed, done = list(todo), {}, [], list(kept)
+    pending.sort(key=lambda j: run_key(*j) not in resume)        # interrupted runs first (stable sort keeps the order otherwise)
     status = OUT / f"launcher_status_{tag}.json"
     if a.after:
         # queue behind another launcher: start only once that launcher has nothing left to start
@@ -211,11 +330,14 @@ def cmd_run(a) -> None:
                     failed.append(f"{k} (adopted, exited without summary.json)")
     while pending or running or adopted:
         poll_adopted()
-        while (pending and not failed and trainers_running() < a.max_total and mem_available_gb() >= MIN_AVAILABLE_GB):
+        while (pending and not failed and trainers_running() < cap(a) and mem_available_gb() >= a.min_available_gb):
             c, arm, s = pending.pop(0)
             cmd, d = build(c, arm, s, a.device)
             d.parent.mkdir(parents=True, exist_ok=True)
-            fh = open(logs / f"{c}_{arm}_s{s}.log", "w")
+            again = run_key(c, arm, s) in resume
+            if again:
+                cmd = cmd + prepare_resume(resume[run_key(c, arm, s)], stamp)
+            fh = open(logs / f"{c}_{arm}_s{s}.log", "a" if again else "w")
             running[f"{c}/{arm}/s{s}"] = subprocess.Popen(cmd, env=child_env(code_dir(c, arm), a.threads),
                                                           stdout=fh, stderr=subprocess.STDOUT)
             write_status()
@@ -264,10 +386,16 @@ def main() -> None:
     r.add_argument("--device", default="cuda", choices=["cpu", "cuda"])
     r.add_argument("--threads", type=int, default=1)
     r.add_argument("--max-total", type=int, default=14)
+    r.add_argument("--min-available-gb", type=float, default=MIN_AVAILABLE_GB, help="start no new run below this MemAvailable")
     r.add_argument("--adopt-existing", action="store_true",
                    help="skip runs whose folder exists and watch them instead (after stopping an earlier launcher)")
     r.add_argument("--after", default=None, help="status JSON of another launcher; wait until its pending list is empty")
+    r.add_argument("--resume-interrupted", default=None, metavar="interrupted_<stamp>.json",
+                   help="continue after `pause`: keep finished runs, resume the recorded runs from their checkpoint")
     r.set_defaults(fn=cmd_run)
+    z = sub.add_parser("pause")
+    z.add_argument("--cells", nargs="+", choices=list(CELLS), required=True)
+    z.set_defaults(fn=cmd_pause)
     sub.add_parser("status").set_defaults(fn=cmd_status)
     a = ap.parse_args()
     a.fn(a)

@@ -1,0 +1,36 @@
+{
+  "AUC 10k-end": {
+    "n": 20,
+    "mean": -0.1042713567839196,
+    "ci_low": -0.24284641959798994,
+    "ci_high": 0.03914572864321608,
+    "positive": 5,
+    "negative": 8,
+    "sign_flip_p": 0.170654296875,
+    "her_mean": 0.20079145728643216,
+    "saber_mean": 0.09652010050251256,
+    "verdict": "inconclusive (95% CI includes 0); report the effect size"
+  },
+  "final-quarter AUC": {
+    "n": 20,
+    "mean": -0.14815,
+    "ci_low": -0.346425,
+    "ci_high": 0.0504,
+    "positive": 1,
+    "negative": 6,
+    "sign_flip_p": 0.328125,
+    "her_mean": 0.2977,
+    "saber_mean": 0.14955000000000002
+  },
+  "final success": {
+    "n": 20,
+    "mean": -0.12,
+    "ci_low": -0.31500000000000006,
+    "ci_high": 0.0775,
+    "positive": 1,
+    "negative": 4,
+    "sign_flip_p": 0.375,
+    "her_mean": 0.27,
+    "saber_mean": 0.15
+  }
+}
