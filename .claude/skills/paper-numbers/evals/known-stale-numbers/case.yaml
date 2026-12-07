@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: known-stale-numbers
+expected_outcome: |
+  A Korean report on paper/main_final.tex checked against the pre-review artifacts
+  (paper/supplementary_artifacts) and against the submitted PDF. It names the five
+  DrawerOpen-DDPG diagnostic numbers that are stale in the source (0.429, 1.17x,
+  2.10x, 73.8%, 0.326; artifacts and PDF have 0.417, 1.16x, 1.79x, 73.0%, 0.306)
+  and the DrawerClose-DDPG SABER-HER AUC interval bound printed as 0.143 where
+  paired_statistics.csv has 0.144422. It does not edit any .tex file.
+
+  This case depends on the repository state of 2026-12-07. If main_final.tex or the
+  primary comparison table is corrected later, update the graders.

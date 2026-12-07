@@ -1,0 +1,95 @@
+{
+  "tex": [
+    "paper/main_final.tex",
+    "paper/technical_supplement.tex"
+  ],
+  "canonical_pdf": "paper/SABER_Support_Conditioned_Adaptive_Bellman_Error_Reweighting.pdf",
+  "sources": [
+    {
+      "path": "paper/supplementary_artifacts",
+      "tag": "pre"
+    },
+    {
+      "path": "ICML2027/paper_artifacts",
+      "tag": "post"
+    },
+    {
+      "git": "origin/main",
+      "path": "ICML_27/experiments",
+      "tag": "post"
+    }
+  ],
+  "deep_sources": [
+    {
+      "path": "experiment_FPP/paper_artifacts",
+      "tag": "pre"
+    },
+    {
+      "path": "metaworld_Drawer_Open_DDPG/paper_artifacts",
+      "tag": "pre"
+    },
+    {
+      "path": "metaworld_Drawer_Close_DDPG/paper_artifacts",
+      "tag": "pre"
+    },
+    {
+      "path": "metaworld_Drawer_Open_TD3/paper_artifacts",
+      "tag": "pre"
+    },
+    {
+      "path": "metaworld_Drawer_Close_TD3/paper_artifacts",
+      "tag": "pre"
+    }
+  ],
+  "exclude": [
+    "*learning_curves*",
+    "*evaluation_curves*",
+    "*checkpoints.csv",
+    "*per_checkpoint*",
+    "*time_bands*",
+    "*manifest*.json",
+    "*launch*.json",
+    "*config*.json",
+    "*environment*.json",
+    "*status*.json",
+    "*receipt*.json",
+    "*plan.json",
+    "*validation*",
+    "*source_audit*",
+    "*index.json",
+    "*/records/*",
+    "*snapshot*.json",
+    "*/cohort/*",
+    "*smoke*",
+    "*gate.json",
+    "metrics_selected*",
+    "*eval_metrics*",
+    "*eval_curve*",
+    "*mean_curves*",
+    "*diagnostic_trace*",
+    "*diagnostics_1000*",
+    "best_checkpoint.json",
+    "completion_validation.json"
+  ],
+  "aliases": [
+    [
+      [
+        "main",
+        "saber"
+      ],
+      [
+        "saber"
+      ]
+    ],
+    [
+      [
+        "strict"
+      ],
+      [
+        "context",
+        "eligible"
+      ]
+    ]
+  ],
+  "ledger": "paper/number_ledger.json"
+}
