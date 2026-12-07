@@ -7,28 +7,59 @@
   - 이 PC의 작업 트리와 `~/ICML2027/`
 - 숫자는 각 artifact의 README와 분석 파일에서 옮겼다. 이 PC의 n20 결과는 `analysis.json`과 다시 대조했다.
 - 구간은 모두 짝 bootstrap 95% 구간이다. 구간이 0을 포함한다는 것은 "효과 없음"이 아니라 "이 자료로는 못 가른다"는 뜻이다.
-- 갱신: 12-01(7.8절), 12-04(DrawerOpen TD3 새 seed 20쌍: 2절, 4절, 11절, 16절). 갱신한 곳에는 날짜를 적었다.
+- 갱신: 12-01(7.8절), 12-04(DrawerOpen TD3 새 seed 20쌍: 2절, 4절, 11절, 16절), 12-07(종합 분석 2.1절 추가. `origin/main` 3931fa8까지 다시 확인. DrawerClose SAC seed 6–10: 2절, 4절, 5절. FPP TD3 배정 비교: 2절, 6.3절, 12절). 갱신한 곳에는 날짜를 적었다.
 - 관련 문서: [논리 공백 로드맵](2026-11-10_logic_gap_roadmap_ko.md), [설계서 대응 문서](2026-11-24_experiment_status_vs_support_mechanism_design_ko.md), [11-05 미팅 자료](../meetings/2026-11-05_post_review_first_meeting_ko.md)
 
 ## 1. 자료가 있는 세 곳
 
 | 위치 | 내용 | 올린 계정 |
 |---|---|---|
-| GitHub `main` | 공유 archive. `ICML_27/`(실험 6종, 인계 보고서, 설계서)와 과제별 폴더의 seed 확장 결과 | 리뷰 이후 커밋은 모두 rlatmddn0211 |
+| GitHub `main` | 공유 archive. `ICML_27/`(실험 7종, 인계 보고서, 설계서)와 과제별 폴더의 seed 확장 결과 | 리뷰 이후 커밋은 모두 rlatmddn0211 |
 | GitHub `work/icml2027` | 이 PC의 작업 브랜치. `ICML2027/` 아래 설계, 코드, 결과 요약 | 모두 Hyunwoojooo |
 | 이 PC에만 | `~/ICML2027/`의 초기 실험 8종(git 밖, 25 GB)과 모든 실험의 원자료·checkpoint | – |
+
+**12-07 브랜치 전수 확인.** GitHub 저장소의 브랜치는 5개이고 fork는 없다. 리뷰(2026-09-25) 이후의 커밋은 `main`(29개, 10-06 ~ 12-07)과 `work/icml2027`(12개, 10-13 ~ 12-07)에만 있다. 나머지 세 브랜치는 리뷰 전에 멈췄다: `aaai27-core-artifacts`(07-31, 제출 자료), `agent/add-saber-overview-figure`(07-22, 그림, 열려 있는 PR 1번), `fetchslide-runtime-artifacts`(06-09). `work/icml2027`의 `ICML2027/` 밖 변경(`metaworld_Drawer_Open_DDPG/strict_context_eligible_count_matched_2m` 등)은 10-13에 보존한 리뷰 전 소스다.
 
 커밋 계정은 누가 올렸는지만 알려 준다. 누가 어느 기계에서 실행했는지는 커밋만으로는 알 수 없다. `main`과 `work/icml2027`은 2026-10-06 커밋(84407b3)에서 갈라진 뒤 합쳐진 적이 없다.
 
 ## 2. 먼저 읽을 결론
 
-1. **성능이 확립된 조건은 FPP TD3 하나다.** 새 seed 20쌍에서 SABER − HER AUC가 +0.045 [+0.018, +0.073]이다. DrawerOpen TD3는 10쌍에서 구간이 0을 겨우 벗어난다. 나머지 7개 조건은 구간이 0을 포함한다. 그중 DrawerClose SAC는 SABER 평균이 더 낮다. **12-04 추가:** DrawerOpen TD3의 새 seed 20쌍(11–30)은 −0.104 [−0.243, +0.039]로 방향이 반대이고 판정 불가다. 10쌍의 이득은 새 seed에서 유지되지 않았다(4절).
+1. **성능이 확립된 조건은 FPP TD3 하나다.** 새 seed 20쌍에서 SABER − HER AUC가 +0.045 [+0.018, +0.073]이다. DrawerOpen TD3는 10쌍에서 구간이 0을 겨우 벗어난다. 나머지 7개 조건은 구간이 0을 포함한다. 그중 DrawerClose SAC는 SABER 평균이 더 낮다. **12-07 추가:** DrawerClose SAC는 seed 6–10이 공개되어 10쌍 −0.033 [−0.213, +0.130]이 됐다(판정 불가). **12-04 추가:** DrawerOpen TD3의 새 seed 20쌍(11–30)은 −0.104 [−0.243, +0.039]로 방향이 반대이고 판정 불가다. 10쌍의 이득은 새 seed에서 유지되지 않았다(4절).
 2. **제출 당시의 5-seed 이득은 새 seed에서 대부분 줄었다.** 제출 논문이 주장한 7개 조건 가운데 6개에서 새 seed의 차이가 작아지거나 부호가 바뀌었다. 커진 것은 DrawerOpen TD3뿐이다(4절). **12-04 추가:** 그 DrawerOpen TD3도 seed 11–30에서는 SABER 평균이 더 낮았다. 새 seed 전체(6–30, 25쌍)의 평균 차이는 -0.002이다. 이제 7개 조건 모두에서 새 seed의 차이가 제출 당시보다 작거나 부호가 반대다.
-3. **기존 방법(PER, HGR, PAL)보다 낫다는 근거는 없다.** Drawer SAC에서는 PER가 더 높고, DDPG와 TD3에서는 구간이 모두 0을 포함한다(5절).
-4. **"정책 행동 bin 조회가 있어야 이득이 난다"는 것은 FPP TD3에서만 확정됐다.** 같은 개수를 무작위로 올려 준 대조군과 context 조건만 쓴 대조군은 HER와 같았다. DrawerClose DDPG는 같은 방향이지만 구간이 0에 걸친다. DrawerOpen DDPG는 seed 집합에 따라 방향이 뒤집힌다(6절).
+3. **기존 방법(PER, HGR, PAL)보다 낫다는 근거는 없다.** Drawer SAC에서는 PER가 더 높고, DDPG와 TD3에서는 구간이 모두 0을 포함한다(5절). **12-07 추가:** DrawerClose SAC는 10쌍이 되면서 SABER − PER 구간이 0을 포함하게 됐다(−0.163 [−0.362, +0.048]). 구간이 0 아래로 남은 것은 DrawerOpen SAC의 PER 비교 하나다.
+4. **"정책 행동 bin 조회가 있어야 이득이 난다"는 것은 FPP TD3에서만 확정됐다.** 같은 개수를 무작위로 올려 준 대조군과 context 조건만 쓴 대조군은 HER와 같았다. DrawerClose DDPG는 같은 방향이지만 구간이 0에 걸친다. DrawerOpen DDPG는 seed 집합에 따라 방향이 뒤집힌다(6절). **12-07 추가:** main에 FPP TD3 배정 비교(seed 1–10, 새 실행 30개)가 올라왔다. SABER − Random은 +0.023 [−0.016, +0.057]로 같은 방향이지만 10쌍으로는 판정 불가다. TD-error top-k는 SABER보다 낮다(6.3절).
 5. **"정책 행동의 Q가 더 정확해진다"는 설명은 어느 측정에서도 지지되지 않았다.** 6개 측정 설정 어디에서도 SABER 배정이 균일 배정보다 일관되게 낫지 않았다. 일관되게 나온 것은 두 가지다. ψ=1 샘플의 gradient 결합(κ)이 더 높다는 것, 그리고 FPP TD3에서 SABER critic의 Q 수준이 더 높다는 것이다. 300-step 실제 return과 비교하면 두 critic 모두 실제보다 높고, 초반의 Q 차이는 정책 가치의 차이가 아니라 SABER critic이 조금 더 낙관적인 것이다(7절, 7.7절).
 6. **실패한 실행에서는 SABER가 HER와 같아진다.** 정책 출력이 한계값에 붙으면(actor 포화) 거의 모든 샘플이 support-positive가 되어 가중치가 전부 1이 된다(7.5절).
 7. **지금 돌고 있는 것 (12-04 기준):** DrawerClose DDPG의 새 seed 20쌍(40개 중 SABER 18개 실행 중). 12월 6–7일에 끝난다. Drawer SAC 두 조건은 11-25에 보류했다(11절).
+
+### 2.1 종합 분석 (2026-12-07 기준)
+
+위 결론에 날짜별로 덧붙인 내용을 한곳에 모았다. 근거와 숫자는 각 절에 있다.
+
+**성능.** 9개 조건 가운데 SABER > HER로 판정된 것은 FPP TD3 하나다(새 20쌍 +0.045 [+0.018, +0.073]). 나머지 8개는 구간이 0을 포함한다. 새 seed 20쌍으로 다시 본 조건은 FPP SAC(+0.023), FPP DDPG(−0.015), DrawerOpen TD3(−0.104)이고 셋 다 판정 불가다. DrawerClose DDPG 20쌍은 실행 중이다. 제출 논문의 7개 조건 모두에서 새 seed의 차이는 제출 당시보다 작거나 부호가 반대다(4절).
+
+**왜 줄었나.** seed 5개의 추정이 높은 쪽에 있었다는 설명이 가장 단순하다. FPP TD3는 같은 seed를 다시 돌려도 AUC가 0.04–0.06 흔들린다(8절). Drawer 과제는 실행이 풀리거나 끝까지 실패하는 둘로 갈려서 20쌍이어도 구간 반폭이 ±0.14–0.2다(4절).
+
+**다른 방법과의 비교.** PER, HGR, PAL보다 낫다는 근거는 없다. DrawerOpen SAC에서는 PER가 SABER보다 높다(5절).
+
+**메커니즘 (FPP TD3 기준).**
+
+| 질문 | 지금의 답 | 근거 |
+|---|---|---|
+| 같은 개수를 아무 샘플에나 올려 줘도 되는가 | 안 된다. 무작위 대조군 2종은 HER와 같고 SABER만 높다(+0.051, +0.046, 20쌍). main의 seed 1–10 비교도 같은 방향이다(+0.023, 판정 불가) | 6.3절 |
+| 오차가 큰 샘플에 가중하는 것과 같은가 | 아닌 쪽이다. FPP TD3에서 TD-error top-k는 SABER보다 낮다(+0.047, 보정 구간은 0 포함). DrawerOpen DDPG에서는 seed 집합에 따라 방향이 다르다 | 6.1절, 6.3절 |
+| critic이 정책 행동에서 더 정확해지는가 | 아니다. Bellman target, 행동 순위, 300-step 실제 return의 세 기준 모두에서 지지되지 않는다 | 7.2절, 7.3절, 7.7절 |
+| SABER critic은 무엇이 다른가 | 초반 Q 수준이 조금 높다. 더 정확한 것이 아니라 조금 더 낙관적이다(편향 차이 +0.96 [+0.07, +1.81]) | 7.4절, 7.7절 |
+| Q 수준을 올리면 학습이 좋아지는가 | HER는 크게 좋아진다(AUC 0.371 → 0.503, 0.586. 최종 성공률 0.54 → 0.96) | 7.8절 |
+| 그것이 SABER 이득의 경로인가 | 미정이다. α = 0.25에서는 이득이 남고(+0.043 [+0.005, +0.080]), α = 0.5에서는 두 방법 모두 천장이라 판정 불가다 | 7.8절 |
+| TD3에 한정된 이득인가 | 지지되지 않는다. DrawerOpen TD3 새 20쌍에서 이득이 나오지 않았다 | 4절 |
+
+**논문에 주는 의미.**
+
+- 방어되는 문장: "FPP TD3에서 SABER는 HER보다 높고, 그 이득에는 정책 행동 bin 조회가 필요하다."
+- 방어되지 않는 것: 여러 과제와 backbone에서 두루 낫다는 주장, 기존 재가중 방법보다 낫다는 주장, "정책 행동의 Q가 정확해진다"는 메커니즘.
+- 지금까지 가장 크고 일관된 효과는 SABER가 아니라 TD3 target을 덜 비관적으로 바꾼 것이다(20개 seed 모두 개선, SABER 이득의 3–5배). 확인한 조건은 FPP TD3 하나다.
+- 남은 것: DrawerClose DDPG 20쌍의 결과, 그리고 SABER 이득의 실제 경로. 오차 기반 가중 대조군은 main의 FPP TD3 배정 비교로 일부 답이 나왔으므로 따로 돌리지 않는다.
 
 ## 3. 시간순 흐름
 
@@ -53,10 +84,10 @@ AUC는 평가 성공률 곡선의 정규화 면적이다. "제출 당시"는 see
 | FPP DDPG | +0.070 [−0.016, +0.193] | 11–30: −0.015 [−0.052, +0.019], 11/9 | 새 20쌍 | 판정 불가 | work: `stage1_n20_extension_20261118/fpp_ddpg` |
 | DrawerOpen DDPG | +0.546 [+0.340, +0.741] | 6–10: −0.045 [−0.478, +0.456], 1/4 | 10쌍 +0.251 [−0.068, +0.544] | 판정 불가 | main: `drawer_open_ddpg_main_seed_extension_2m` |
 | DrawerOpen TD3 | +0.235 | 6–10: +0.406, 4/1 / **11–30: −0.104 [−0.243, +0.039], 5/8** (12-04) | 새 20쌍. 30쌍 합산은 +0.037 [−0.117, +0.193] | 판정 불가 (10쌍만 보면 구간이 0을 겨우 제외) | main: `drawer_open_td3_main_seed_extension_2m`, work: `stage1_n20_extension_20261118/draweropen_td3` |
-| DrawerOpen SAC | (제출 논문에 없음) | 1–5: +0.001 / 6–10: +0.015 | 10쌍 +0.008 [−0.060, +0.077] | 차이 거의 없음 | main: `drawer_open_sac_main_seed_extension_2m`. **n20 진행 중** |
+| DrawerOpen SAC | (제출 논문에 없음) | 1–5: +0.001 / 6–10: +0.015 | 10쌍 +0.008 [−0.060, +0.077] | 차이 거의 없음 | main: `drawer_open_sac_main_seed_extension_2m`. n20은 11-25에 보류 |
 | DrawerClose DDPG | +0.073 [+0.016, +0.143] | 6–10: −0.003 [−0.055, +0.053], 2/3 | 10쌍 +0.035 [−0.010, +0.087] | 판정 불가 | main: `drawer_close_ddpg_primary_seed_extension_2m`. **n20 진행 중** |
 | DrawerClose TD3 | +0.220 [−0.216, +0.656] | 6–10: −0.165 [−0.515, +0.031], 2/3 | 10쌍 +0.027 [−0.261, +0.325] | 판정 불가 | main: `drawer_close_td3_main_seed_extension_2m` (11-25 공개) |
-| DrawerClose SAC | (제출 논문에 없음) | 1–5: −0.157 [−0.419, +0.025], 1/4 | 5쌍 | SABER가 낮은 쪽 | main: `drawer_close_sac_her_saber_hgr_per_2m`. **n20 진행 중** |
+| DrawerClose SAC | (제출 논문에 없음) | 1–5: −0.157 [−0.419, +0.025], 1/4 / 6–10: +0.091 [−0.032, +0.300], 2/5 (12-07) | 10쌍 −0.033 [−0.213, +0.130], 3/7 | 판정 불가 | main: `drawer_close_sac_main_seed_extension_2m` (12-03 공개). n20은 11-25에 보류 |
 
 읽을 때 주의할 점:
 
@@ -64,7 +95,7 @@ AUC는 평가 성공률 곡선의 정규화 면적이다. "제출 당시"는 see
 - **DrawerOpen TD3는 HER가 대부분 실패하는 조건이다**(HER 평균 AUC 0.137). 구간은 다중 비교 보정을 하지 않은 값이다.
 - **DrawerOpen TD3의 AUC 차이는 풀린 실행 수의 차이다 (12-04 추가).** 실행은 끝까지 실패하거나(AUC 0) 풀린다(AUC 0.5–0.8). 풀린 실행은 seed 1–10에서 HER 2/10, SABER 7/10이었고, seed 11–30에서는 HER 6/20, SABER 3/20이다. 합치면 HER 8/30, SABER 10/30이다. seed 11–30의 평균 AUC는 HER 0.201, SABER 0.097이다. 40개 실행 모두 2M step을 마쳤고, SABER arm의 ψ=1 비율은 실행 평균 0.35–0.73이었다(가중은 정상 적용). 합산은 서술용이다(기기와 시기가 다르다).
 - **DrawerClose TD3는 분산이 매우 크다.** 실행마다 AUC가 0.04에서 0.89까지 갈린다. 10쌍으로는 아무것도 가를 수 없다.
-- **DrawerClose SAC에서 SABER는 5개 seed 모두 최종 성공률이 0이다.** 한 번은 성공률 0.9에 닿지만 유지하지 못한다.
+- **DrawerClose SAC에서 SABER는 seed 1–5 모두 최종 성공률이 0이다.** 한 번은 성공률 0.9에 닿지만 유지하지 못한다. seed 6–10에서는 seed 9 하나만 끝까지 풀렸다(최종 1.0). HER는 seed 6–10 모두 최종 0이다(12-07 추가). 이 조건의 구간은 main의 분석 값이다(bootstrap 10,000회).
 - stage 0 표(11-18 작성)는 DrawerClose TD3를 5쌍(+0.220)으로 적었다. 11-25에 seed 6–10이 공개되어 위 값으로 바뀌었다.
 
 **새 seed에서 줄어든 정도:**
@@ -92,9 +123,9 @@ SABER − 비교 방법의 AUC 차이다. 양수면 SABER가 높다. 모두 `mai
 | DrawerOpen SAC | 10 | −0.196 [−0.413, −0.012] | **−0.272 [−0.498, −0.069]** | PER, HGR 모두 10개 seed 전부 최종 성공률 1.0 |
 | DrawerClose DDPG | 10 | −0.006 [−0.106, +0.075] | +0.007 [−0.036, +0.050] | |
 | DrawerClose TD3 | 10 | −0.167 [−0.473, +0.141] | −0.005 [−0.246, +0.251] | |
-| DrawerClose SAC | 5 | −0.108 [−0.235, +0.004] | **−0.384 [−0.624, −0.144]** | |
+| DrawerClose SAC | 10 (12-07) | −0.078 [−0.154, −0.008] | −0.163 [−0.362, +0.048] | 보정 구간은 둘 다 0을 포함. 5쌍일 때는 −0.108 / **−0.384 [−0.624, −0.144]** |
 
-- Drawer SAC 두 조건에서 SABER는 PER보다 낮다. 다중 비교 보정 구간에서도 0 아래다.
+- Drawer SAC 두 조건에서 SABER는 PER보다 낮다. 다중 비교 보정 구간에서도 0 아래다. **12-07 추가:** 이 문장은 이제 DrawerOpen SAC에만 맞다. DrawerClose SAC는 PER의 평균 AUC가 seed 1–5의 0.487에서 seed 6–10의 0.129로 내려가, 10쌍에서는 구간이 0을 포함한다.
 - DrawerOpen SAC의 SABER − HGR은 보정 구간 [−0.460, +0.027]에서 0을 포함한다.
 - DDPG와 TD3에서는 어느 쪽도 가를 수 없다.
 - PAL 비교는 DrawerOpen DDPG 10쌍 하나뿐이다. FPP에서는 PER, HGR, PAL을 리뷰 이후에 돌리지 않았다.
@@ -145,6 +176,19 @@ SABER − 비교 방법의 AUC 차이다. 양수면 SABER가 높다. 모두 `mai
 - context-count-only는 context 최소 개수 조건만 보고 정책 행동 bin 조회를 하지 않는다. positive 비율이 약 0.96이라 거의 균일 가중이다.
 - 이득은 학습 후반에 몰려 있다. final-quarter AUC는 +0.137, 최종 성공률은 +0.258이다(SABER 0.80, HER 0.54).
 - 위치: work `paper_artifacts/fpp_td3_count_matched_n20_20261116`, `fpp_td3_context_count_only_n20_20261117`
+
+**12-07 추가: main의 FPP TD3 배정 비교 (seed 1–10, 새 실행 30개, 1M).** 6.1절의 DrawerOpen DDPG 비교를 FPP TD3로 옮긴 것이다. 세 방법 모두 같은 context 조건과 같은 개수를 쓰고 높은 가중치를 줄 위치만 다르다. HER arm은 없다.
+
+| 방법 | AUC | 최종 성공률 | 0.9 도달 |
+|---|---|---|---|
+| SABER | 0.401 | 0.84 | 7/10 |
+| Context-eligible Random | 0.378 | 0.83 | 6/10 |
+| Context-eligible TD-error top-k | 0.354 | 0.63 | 2/10 |
+
+- SABER − Random: +0.023 [−0.016, +0.057], 7/10. 위 표의 count-matched(+0.051, 20쌍)와 같은 방향이고 크기는 절반이다. 10쌍으로는 판정 불가다.
+- SABER − TD top-k: +0.047 [+0.003, +0.087], 7/10. 두 비교를 보정한 구간은 [−0.004, +0.092]로 0을 포함한다.
+- 오차가 큰 샘플에 가중을 주는 방식은 이 조건에서 SABER보다 낮다. "SABER는 사실상 오차 기반 가중이다"라는 설명(7.7절의 사후 확인에서 나온 후보)과 맞지 않는 방향이다.
+- 구간은 main의 분석 값이다(bootstrap 10,000회). 위치: main `ICML_27/experiments/fpp_td3_saber_vs_random_vs_td_topk`
 
 ### 6.4 조회 방식: Tail-512와 Random-512 (DrawerOpen DDPG, main)
 
@@ -310,6 +354,7 @@ fpp_n20의 나머지 결과:
 | 미팅 자료 (11-05) | work `meetings/2026-11-05_post_review_first_meeting_ko.md` | main과 이 PC 결과를 합친 설명 자료 |
 | 논리 공백 로드맵 (11-10 ~) | work `experment_design/2026-11-10_logic_gap_roadmap_ko.md` | 비어 있는 논리 고리, 할 일과 상태. 계속 갱신 중 |
 | 설계서 대응 문서 (11-24) | work `experment_design/2026-11-24_...` | 설계서의 네 검증과 기존 측정의 대응 |
+| 고등학생 대상 소개 발표 (12-04) | work `talks/2026-12-04_saber_highschool_intro` | 슬라이드 18장과 발표 대본. 연구 소개용이며 논문 자료가 아니다 |
 
 ## 11. 진행 중과 대기
 
@@ -352,9 +397,11 @@ fpp_n20의 나머지 결과:
 | DrawerOpen SAC 4방법 × seed 6–10 | 20 |
 | DrawerClose DDPG 8방법 × seed 6–10 | 40 |
 | DrawerClose TD3 4방법 × seed 6–10 | 20 |
-| 합계 | 230 |
+| DrawerClose SAC 4방법 × seed 6–10 (12-03 공개) | 20 |
+| FPP TD3 배정 비교 3방법 × seed 1–10, 1M (12-07 공개) | 30 |
+| 합계 | 280 |
 
-앞의 170개는 main README의 집계와 같다. DrawerClose 60개는 각 artifact README에서 내가 더한 값이다.
+앞의 170개는 main README의 집계와 같다. DrawerClose 80개와 FPP TD3 30개는 각 artifact README에서 내가 더한 값이다.
 
 **이 PC:**
 
