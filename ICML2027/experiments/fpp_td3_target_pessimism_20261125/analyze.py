@@ -41,7 +41,7 @@ def run_dir(arm: str, tag: str, seed: int) -> Path:
 def check_config(d: Path, tag: str, seed: int) -> None:
     cfg = json.loads((d / "config.json").read_text())
     want = {"a000": 0.0, "a025": 0.25, "a050": 0.5}[tag]
-    assert float(cfg.get("td3_target_mix_alpha", 0.0)) == want and int(cfg["env_seed"]) == seed, d
+    assert float(cfg.get("td3_target_mix_alpha", 0.0)) == want and int(cfg["seeds"]["env_seed"]) == seed, d
 
 
 def early_q(path: Path) -> float:

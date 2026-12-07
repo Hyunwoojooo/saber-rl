@@ -11,6 +11,7 @@ and that option changed. The alpha = 0 arms are the existing n20 runs and are no
   .venv/bin/python <this dir>/launch.py plan
   .venv/bin/python <this dir>/launch.py verify            # alpha 0 of the patched code == frozen code, bit for bit
   .venv/bin/python <this dir>/launch.py run --max-total 18
+  .venv/bin/python <this dir>/launch.py run --resume --max-total 13   # after an interruption: finished runs are kept
   .venv/bin/python <this dir>/launch.py status
 """
 from __future__ import annotations
@@ -84,6 +85,14 @@ def mem_available_gb() -> float:
     return 0.0
 
 
+def cap(a) -> int:
+    # outputs/MAX_TOTAL (one integer) overrides --max-total while the launcher is running
+    try:
+        return int((OUT / "MAX_TOTAL").read_text().strip())
+    except (OSError, ValueError):
+        return a.max_total
+
+
 def cmd_plan(_a) -> None:
     for arm, tag, s in jobs():
         cmd, d = build(arm, tag, s, "<device>")
@@ -143,23 +152,41 @@ def cmd_run(a) -> None:
     rep = OUT / "verify_report.json"
     if not (rep.exists() and json.loads(rep.read_text())["ok"]):
         raise SystemExit("run `verify` first")
-    todo = jobs()
-    for job in todo:
+    todo, kept = jobs(), []
+    for job in list(todo):
         _, d = build(*job, a.device)
-        if d.exists():
+        if a.resume and (d / "summary.json").exists():
+            todo.remove(job)                     # finished before the interruption: kept as is
+            kept.append("{}_{}/s{}".format(*job))
+        elif d.exists():
             raise SystemExit(f"Refusing to overwrite existing run: {d}")
     logs = OUT / "logs"
     logs.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
     meta = dict(started=datetime.now().isoformat(timespec="seconds"), device=a.device, threads=a.threads, max_total=a.max_total,
-                min_available_gb=MIN_AVAILABLE_GB, seeds=list(SEEDS), alphas=ALPHAS, steps=STEPS,
+                min_available_gb=a.min_available_gb, resume=a.resume, kept=kept, seeds=list(SEEDS), alphas=ALPHAS, steps=STEPS,
                 git=subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip(),
                 code_sha256={arm: dict(patched=L.tree_sha256(src_dir(arm)), frozen=L.tree_sha256(L.ARMS[arm] / "code" / "src")) for arm in ARMS},
                 patch_sha256={arm: hashlib.sha256((HERE / "sources" / f"PATCH_{arm}.diff").read_bytes()).hexdigest() for arm in ARMS},
                 python=sys.version, host=os.uname().nodename,
                 commands={f"{arm}_{tag}/s{s}": build(arm, tag, s, a.device)[0] for arm, tag, s in todo})
-    (OUT / "launch_metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
-    (OUT / "pip_freeze.txt").write_text(subprocess.run([str(PYTHON), "-m", "pip", "freeze"], capture_output=True, text=True).stdout)
-    pending, running, failed, done = list(todo), {}, [], []
+    freeze = subprocess.run([str(PYTHON), "-m", "pip", "freeze"], capture_output=True, text=True).stdout
+    if a.resume:
+        # the remaining runs must be the runs the first launch planned: same code, same patch, same commands
+        first = json.loads((OUT / "launch_metadata.json").read_text())
+        for key in ("code_sha256", "patch_sha256", "seeds", "alphas", "steps", "device", "threads"):
+            if first[key] != meta[key]:
+                raise SystemExit(f"resume: {key} differs from the first launch")
+        for k, c in meta["commands"].items():
+            if first["commands"][k] != c:
+                raise SystemExit(f"resume: command differs from the first launch: {k}")
+        if (OUT / "pip_freeze.txt").read_text() != freeze:
+            raise SystemExit("resume: installed packages differ from the first launch")
+        (OUT / f"launch_metadata_resume_{stamp}.json").write_text(json.dumps(meta, indent=2) + "\n")
+    else:
+        (OUT / "launch_metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+        (OUT / "pip_freeze.txt").write_text(freeze)
+    pending, running, failed, done = list(todo), {}, [], list(kept)
     status = OUT / "launcher_status.json"
 
     def write_status():
@@ -167,7 +194,7 @@ def cmd_run(a) -> None:
                                           pending=[f"{arm}_{tag}/s{s}" for arm, tag, s in pending],
                                           running={k: p.pid for k, p in running.items()}, done=done, failed=failed), indent=2) + "\n")
     while pending or running:
-        while pending and not failed and trainers_running() < a.max_total and mem_available_gb() >= MIN_AVAILABLE_GB:
+        while pending and not failed and trainers_running() < cap(a) and mem_available_gb() >= a.min_available_gb:
             arm, tag, s = pending.pop(0)
             cmd, d = build(arm, tag, s, a.device)
             d.parent.mkdir(parents=True, exist_ok=True)
@@ -213,6 +240,9 @@ def main() -> None:
     r.add_argument("--device", default="cuda", choices=["cpu", "cuda"])
     r.add_argument("--threads", type=int, default=1)
     r.add_argument("--max-total", type=int, default=18)
+    r.add_argument("--min-available-gb", type=float, default=MIN_AVAILABLE_GB, help="start no new run below this MemAvailable")
+    r.add_argument("--resume", action="store_true",
+                   help="continue after an interruption: keep runs that have summary.json, start the rest (no partial folder may exist)")
     r.set_defaults(fn=cmd_run)
     sub.add_parser("status").set_defaults(fn=cmd_status)
     a = ap.parse_args()

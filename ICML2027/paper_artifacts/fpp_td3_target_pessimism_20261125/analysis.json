@@ -1,0 +1,336 @@
+{
+  "reference": {
+    "SABER - HER, alpha 0 | AUC": {
+      "n": 20,
+      "mean": 0.04508838383838384,
+      "ci_low": 0.017499999999999995,
+      "ci_high": 0.07297979797979799,
+      "positive": 14,
+      "negative": 6,
+      "sign_flip_p": 0.0058956146240234375,
+      "saber_a000_mean": 0.4161616161616162,
+      "her_a000_mean": 0.3710732323232323
+    },
+    "SABER - HER, alpha 0 | early Q": {
+      "n": 20,
+      "mean": 0.5940305284497563,
+      "ci_low": 0.3494803819821938,
+      "ci_high": 0.8272515428394744,
+      "positive": 18,
+      "negative": 2,
+      "sign_flip_p": 0.000278472900390625,
+      "saber_a000_mean": -8.781597114912874,
+      "her_a000_mean": -9.37562764336263
+    }
+  },
+  "a050 (primary)": {
+    "C1 HER dose: HER a050 - HER a000 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.2152525252525253,
+      "ci_low": 0.18593402777777776,
+      "ci_high": 0.24108585858585863,
+      "positive": 20,
+      "negative": 0,
+      "sign_flip_p": 1.9073486328125e-06,
+      "her_a050_mean": 0.5863257575757577,
+      "her_a000_mean": 0.3710732323232323
+    },
+    "C2 SABER gain at dose: SABER a050 - HER a050 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.00794191919191919,
+      "ci_low": -0.013687184343434348,
+      "ci_high": 0.02999999999999999,
+      "positive": 11,
+      "negative": 9,
+      "sign_flip_p": 0.5013198852539062,
+      "saber_a050_mean": 0.5942676767676767,
+      "her_a050_mean": 0.5863257575757577
+    },
+    "C4 HER a050 - SABER a000 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.17016414141414143,
+      "ci_low": 0.141010101010101,
+      "ci_high": 0.19902809343434338,
+      "positive": 20,
+      "negative": 0,
+      "sign_flip_p": 1.9073486328125e-06,
+      "her_a050_mean": 0.5863257575757577,
+      "saber_a000_mean": 0.4161616161616162
+    },
+    "C3 interaction: gain at a000 - gain at a050 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.03714646464646466,
+      "ci_low": -0.0032323232323232197,
+      "ci_high": 0.07863636363636364,
+      "positive": 11,
+      "negative": 9,
+      "sign_flip_p": 0.10098075866699219
+    },
+    "C1 HER dose: HER a050 - HER a000 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.40175,
+      "ci_low": 0.3406,
+      "ci_high": 0.4497,
+      "positive": 19,
+      "negative": 1,
+      "sign_flip_p": 3.814697265625e-06,
+      "her_a050_mean": 0.9809000000000001,
+      "her_a000_mean": 0.57915
+    },
+    "C2 SABER gain at dose: SABER a050 - HER a050 | final-quarter AUC": {
+      "n": 20,
+      "mean": -0.007650000000000001,
+      "ci_low": -0.023550000000000005,
+      "ci_high": 0.0029500000000000025,
+      "positive": 8,
+      "negative": 11,
+      "sign_flip_p": 0.381134033203125,
+      "saber_a050_mean": 0.97325,
+      "her_a050_mean": 0.9809000000000001
+    },
+    "C4 HER a050 - SABER a000 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.26519999999999994,
+      "ci_low": 0.19435000000000002,
+      "ci_high": 0.33735,
+      "positive": 20,
+      "negative": 0,
+      "sign_flip_p": 1.9073486328125e-06,
+      "her_a050_mean": 0.9809000000000001,
+      "saber_a000_mean": 0.7157000000000001
+    },
+    "C3 interaction: gain at a000 - gain at a050 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.1442,
+      "ci_low": 0.06940000000000002,
+      "ci_high": 0.22295000000000004,
+      "positive": 16,
+      "negative": 4,
+      "sign_flip_p": 0.0014896392822265625
+    },
+    "C1 HER dose: HER a050 - HER a000 | final success": {
+      "n": 20,
+      "mean": 0.43499999999999994,
+      "ci_low": 0.3175,
+      "ci_high": 0.5425,
+      "positive": 16,
+      "negative": 1,
+      "sign_flip_p": 3.0517578125e-05,
+      "her_a050_mean": 0.9749999999999999,
+      "her_a000_mean": 0.54
+    },
+    "C2 SABER gain at dose: SABER a050 - HER a050 | final success": {
+      "n": 20,
+      "mean": 0.012500000000000006,
+      "ci_low": -0.0025000000000000022,
+      "ci_high": 0.027500000000000017,
+      "positive": 6,
+      "negative": 2,
+      "sign_flip_p": 0.234375,
+      "saber_a050_mean": 0.9875,
+      "her_a050_mean": 0.9749999999999999
+    },
+    "C4 HER a050 - SABER a000 | final success": {
+      "n": 20,
+      "mean": 0.1775,
+      "ci_low": 0.059937500000000865,
+      "ci_high": 0.31,
+      "positive": 8,
+      "negative": 5,
+      "sign_flip_p": 0.02197265625,
+      "her_a050_mean": 0.9749999999999999,
+      "saber_a000_mean": 0.7975000000000001
+    },
+    "C3 interaction: gain at a000 - gain at a050 | final success": {
+      "n": 20,
+      "mean": 0.24500000000000002,
+      "ci_low": 0.12249999999999997,
+      "ci_high": 0.3725,
+      "positive": 14,
+      "negative": 4,
+      "sign_flip_p": 0.001861572265625
+    },
+    "manipulation check: HER a050 - HER a000 | early Q": {
+      "n": 20,
+      "mean": 6.856560160026653,
+      "ci_low": 6.402590841291644,
+      "ci_high": 7.35397814756921,
+      "positive": 20,
+      "negative": 0,
+      "sign_flip_p": 1.9073486328125e-06,
+      "her_a050_mean": -2.519067483335977,
+      "her_a000_mean": -9.37562764336263
+    },
+    "manipulation check: SABER a050 - HER a050 | early Q": {
+      "n": 20,
+      "mean": 0.693792904783795,
+      "ci_low": 0.2738187595200783,
+      "ci_high": 1.2471099687799538,
+      "positive": 16,
+      "negative": 4,
+      "sign_flip_p": 0.0020294189453125,
+      "saber_a050_mean": -1.8252745785521824,
+      "her_a050_mean": -2.519067483335977
+    },
+    "reading": {
+      "her_dose": "raised",
+      "saber_gain": "inconclusive",
+      "verdict": "inconclusive: HER is raised but the remaining SABER gain is neither excluded nor established"
+    }
+  },
+  "a025 (secondary)": {
+    "C1 HER dose: HER a025 - HER a000 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.1322222222222222,
+      "ci_low": 0.10107323232323231,
+      "ci_high": 0.16309343434343432,
+      "positive": 20,
+      "negative": 0,
+      "sign_flip_p": 1.9073486328125e-06,
+      "her_a025_mean": 0.5032954545454544,
+      "her_a000_mean": 0.3710732323232323
+    },
+    "C2 SABER gain at dose: SABER a025 - HER a025 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.042979797979797986,
+      "ci_low": 0.0046464646464646625,
+      "ci_high": 0.08012626262626263,
+      "positive": 14,
+      "negative": 6,
+      "sign_flip_p": 0.04521369934082031,
+      "saber_a025_mean": 0.5462752525252526,
+      "her_a025_mean": 0.5032954545454544
+    },
+    "C4 HER a025 - SABER a000 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.08713383838383838,
+      "ci_low": 0.05412847222222222,
+      "ci_high": 0.11869981060606055,
+      "positive": 16,
+      "negative": 3,
+      "sign_flip_p": 0.00017547607421875,
+      "her_a025_mean": 0.5032954545454544,
+      "saber_a000_mean": 0.4161616161616162
+    },
+    "C3 interaction: gain at a000 - gain at a025 | AUC 10k-1M": {
+      "n": 20,
+      "mean": 0.002108585858585857,
+      "ci_low": -0.04737373737373735,
+      "ci_high": 0.055101010101010074,
+      "positive": 9,
+      "negative": 11,
+      "sign_flip_p": 0.9392147064208984
+    },
+    "C1 HER dose: HER a025 - HER a000 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.33480000000000004,
+      "ci_low": 0.26284875,
+      "ci_high": 0.40065,
+      "positive": 19,
+      "negative": 1,
+      "sign_flip_p": 3.814697265625e-06,
+      "her_a025_mean": 0.9139500000000002,
+      "her_a000_mean": 0.57915
+    },
+    "C2 SABER gain at dose: SABER a025 - HER a025 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.03359999999999998,
+      "ci_low": -0.03930000000000001,
+      "ci_high": 0.10659999999999999,
+      "positive": 12,
+      "negative": 7,
+      "sign_flip_p": 0.40299224853515625,
+      "saber_a025_mean": 0.94755,
+      "her_a025_mean": 0.9139500000000002
+    },
+    "C4 HER a025 - SABER a000 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.19824999999999998,
+      "ci_low": 0.11324875000000001,
+      "ci_high": 0.28185,
+      "positive": 18,
+      "negative": 2,
+      "sign_flip_p": 0.000385284423828125,
+      "her_a025_mean": 0.9139500000000002,
+      "saber_a000_mean": 0.7157000000000001
+    },
+    "C3 interaction: gain at a000 - gain at a025 | final-quarter AUC": {
+      "n": 20,
+      "mean": 0.10295000000000001,
+      "ci_low": -0.0008999999999999787,
+      "ci_high": 0.21464999999999995,
+      "positive": 14,
+      "negative": 6,
+      "sign_flip_p": 0.07929611206054688
+    },
+    "C1 HER dose: HER a025 - HER a000 | final success": {
+      "n": 20,
+      "mean": 0.41999999999999993,
+      "ci_low": 0.30250000000000005,
+      "ci_high": 0.53,
+      "positive": 18,
+      "negative": 0,
+      "sign_flip_p": 7.62939453125e-06,
+      "her_a025_mean": 0.96,
+      "her_a000_mean": 0.54
+    },
+    "C2 SABER gain at dose: SABER a025 - HER a025 | final success": {
+      "n": 20,
+      "mean": 0.004999999999999999,
+      "ci_low": -0.0475,
+      "ci_high": 0.06999999999999999,
+      "positive": 2,
+      "negative": 3,
+      "sign_flip_p": 0.9375,
+      "saber_a025_mean": 0.9650000000000001,
+      "her_a025_mean": 0.96
+    },
+    "C4 HER a025 - SABER a000 | final success": {
+      "n": 20,
+      "mean": 0.1625,
+      "ci_low": 0.05249999999999999,
+      "ci_high": 0.2875,
+      "positive": 10,
+      "negative": 4,
+      "sign_flip_p": 0.01708984375,
+      "her_a025_mean": 0.96,
+      "saber_a000_mean": 0.7975000000000001
+    },
+    "C3 interaction: gain at a000 - gain at a025 | final success": {
+      "n": 20,
+      "mean": 0.2525,
+      "ci_low": 0.0875,
+      "ci_high": 0.41500000000000004,
+      "positive": 14,
+      "negative": 3,
+      "sign_flip_p": 0.0098724365234375
+    },
+    "manipulation check: HER a025 - HER a000 | early Q": {
+      "n": 20,
+      "mean": 3.0443022928829095,
+      "ci_low": 2.7110181160795417,
+      "ci_high": 3.3484700191679577,
+      "positive": 20,
+      "negative": 0,
+      "sign_flip_p": 1.9073486328125e-06,
+      "her_a025_mean": -6.331325350479721,
+      "her_a000_mean": -9.37562764336263
+    },
+    "manipulation check: SABER a025 - HER a025 | early Q": {
+      "n": 20,
+      "mean": 0.9291757387044098,
+      "ci_low": 0.6422712353461555,
+      "ci_high": 1.2363730576422178,
+      "positive": 19,
+      "negative": 1,
+      "sign_flip_p": 3.814697265625e-06,
+      "saber_a025_mean": -5.40214961177531,
+      "her_a025_mean": -6.331325350479721
+    },
+    "reading": {
+      "her_dose": "raised",
+      "saber_gain": "remains",
+      "verdict": "NOT explained by target pessimism: the SABER gain remains (95% CI excludes 0) when the target is less pessimistic"
+    }
+  }
+}
