@@ -125,9 +125,12 @@ def verify(root=ROOT):
     baseline = next(e for e in index["experiments"] if e["directory"].endswith("sac_hgr_per"))
     if (baseline["status"] == "completed") != (p["counts"].get("completed", 0) == 20):
         raise ValueError("Baseline completion status disagrees with snapshot")
-    expected = {"planned": 90, "completed": 70 + p["counts"].get("completed", 0),
+    completed_elsewhere = sum(e["new_production_runs_planned"] for e in index["experiments"]
+                              if e is not baseline and e["status"] == "completed")
+    planned = sum(e["new_production_runs_planned"] for e in index["experiments"])
+    expected = {"planned": planned, "completed": completed_elsewhere + p["counts"].get("completed", 0),
                 "running": p["counts"].get("running", 0), "pending": p["counts"].get("pending", 0)}
-    if index["training_counts"] != expected or sum(expected[k] for k in ("completed", "running", "pending")) != 90:
+    if index["training_counts"] != expected or sum(expected[k] for k in ("completed", "running", "pending")) != planned:
         raise ValueError("Unique-run totals mismatch")
     inventory = {}
     parsed = 0

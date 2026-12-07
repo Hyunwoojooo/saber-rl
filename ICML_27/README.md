@@ -11,13 +11,14 @@ They are not live dashboards. See [index.json](experiments/index.json) for the e
 | Experiment | Scope | Status |
 | --- | --- | --- |
 | [SABER / Random / TD-error Top-k](experiments/draweropen_ddpg_saber_vs_random_vs_td_topk/) | DrawerOpen DDPG; 3 x 10 seeds x 2M | Completed, 30 fresh runs |
+| [SABER / Random / TD-error Top-k](experiments/fpp_td3_saber_vs_random_vs_td_topk/) | FetchPickAndPlace TD3; 3 x 10 seeds x 1M | Completed, 30 fresh runs |
 | [SABER / PAL](experiments/draweropen_ddpg_saber_vs_pal/) | DrawerOpen DDPG; 10 new PAL seeds x 2M | Completed; reuses 10 SABER references |
 | [Offline retrieval and failure diagnostics](experiments/draweropen_ddpg_retrieval_and_failure_diagnostics/) | DrawerOpen DDPG; 10 checkpoints and 30 training logs | Completed; no new training |
 | [SABER Tail / Random-512 retrieval](experiments/draweropen_ddpg_saber_tail_vs_random512/) | DrawerOpen DDPG; 10 new Random-512 runs | Completed; reuses 10 Tail references; includes final retrieval audits |
 | [HER / SABER](experiments/draweropen_drawerclose_sac_her_vs_saber/) | DrawerOpen/DrawerClose SAC; 2 methods x 5 seeds x 2M per task | Completed, 20 unique runs |
 | [HGR / PER](experiments/draweropen_drawerclose_sac_hgr_per/) | DrawerOpen/DrawerClose SAC; 2 methods x 5 seeds x 2M per task | Completed, 20 new runs; 20 HER/SABER references reused |
 
-Only these six executed experiment/analysis families are published: five training
+These seven executed experiment/analysis families are indexed here: six training
 comparisons and one completed offline analysis. Unexecuted preparation versions,
 the superseded diagnostic pilot, and a duplicate SAC source directory are excluded.
 Folder names identify the benchmark, backbone and comparison or diagnostic.
@@ -38,8 +39,8 @@ Completed SAC compact results are organized by task alongside the repository's
 other task/backbone folders: [DrawerOpen SAC](../metaworld_Drawer_Open_SAC/) and
 [DrawerClose SAC](../metaworld_Drawer_Close_SAC/). Together they contain 40 unique
 2M-step runs, not 60: the HGR/PER analysis reuses the same HER/SABER reference runs.
-The six archived families now total 90 completed new training runs. This count
-does not include subsequently launched DDPG seed-extension experiments.
+The seven indexed families total 120 completed new training runs. This count
+does not include task-specific seed-extension artifacts listed separately below.
 
 The later [DrawerOpen DDPG main-paper seed-extension artifact](../metaworld_Drawer_Open_DDPG/paper_artifacts/drawer_open_ddpg_main_seed_extension_2m/README.md)
 reports **all 40 completed new executions**, finished on **2026-11-01 07:47 UTC**:
@@ -53,9 +54,9 @@ This update adds **16 newly published completed runs** beyond the October 29
 24-run snapshot: Replay-Action Query seed 10 and all five new seeds for each of
 Shuffled-Policy Query, Random-Support and Context-Eligible Count-Matched.
 The preserved [HER/SABER snapshot](../metaworld_Drawer_Open_DDPG/paper_artifacts/drawer_open_ddpg_her_saber_seed_extension_2m/README.md)
-overlaps this artifact; do not add their run counts. Together with the six
-families above, these artifacts contain **130 distinct completed post-review
-training executions**, excluding historical references. The extension is not
+overlaps this artifact; do not add their run counts. This brought the original
+six-family archive plus extensions to **130 distinct completed post-review
+training executions** at that publication, excluding historical references. The extension is not
 substituted for the earlier assignment experiment or treated as extra independent
 seed observations within that experiment. The October 27 handoff report remains
 a historical snapshot, not the latest queue status.
@@ -85,9 +86,9 @@ All zero/low-success outcomes remain included. Pooled SABER AUC is
 The bootstrap intervals are approximate and unadjusted for multiple comparisons;
 the improvement does not establish a causal support mechanism.
 
-The original submitted five-seed files remain unchanged. These archived families
-now contain **150 distinct completed post-review training executions**, excluding
-reused references. Historical execution-environment identity is not asserted.
+The original submitted five-seed files remain unchanged. This publication brought
+the archive to **150 distinct completed post-review training executions**,
+excluding reused references. Historical execution-environment identity is not asserted.
 The previous six-family index does not include these later DDPG/TD3 extensions.
 
 ```bash
@@ -125,8 +126,8 @@ supporting lower SABER AUC in this cohort under the specified bootstrap
 analysis. The result does not establish a general ranking or its cause.
 
 The twenty historical references were already counted in the SAC archive and are
-not additional executions. The archive now contains **170 distinct completed
-post-review training executions**, excluding reused references.
+not additional executions. This publication brought the archive to **170 distinct
+completed post-review training executions**, excluding reused references.
 
 The original five-seed SAC artifact remains unchanged. Historical, extension
 and pooled HER/SABER/HGR/PER results are reported separately, with complete seed-level
@@ -154,7 +155,9 @@ exported hashes. Full training metrics, checkpoints, replay buffers, process loc
 certificates are not included. The task-specific SAC artifacts additionally retain
 every evaluation checkpoint, configs, summaries and recorded execution environments.
 Missing other artifacts must not be
-mistaken for passing a production/reuse validation gate.
+mistaken for passing a production/reuse validation gate. The FPP-TD3 assignment
+artifact also retains all 3,000 evaluation points and provides its own
+[results verifier](experiments/fpp_td3_saber_vs_random_vs_td_topk/verify_results.py).
 
 ## Verify or Prepare the Code
 
@@ -165,7 +168,7 @@ python3 ICML_27/tools/verify_archive.py
 python3 ICML_27/tools/materialize_sources.py /tmp/saber-post-review-sources
 ```
 
-The second command uses `provenance.json` to copy the six retained sources into a
+The second command uses `provenance.json` to copy the indexed sources into a
 NEW directory with their original sibling names under `experiments_post_review/`.
 This preserves frozen source references without using historical names for the
 GitHub folders. It does not recreate the
@@ -215,8 +218,8 @@ and simulator assets are not redistributed; their licenses remain applicable.
 
 Do not edit the live experiment or its frozen source to update a README. Export into
 a separate workspace, review the selected diff, and publish only the scoped archive.
-`tools/export_local_experiments.py` exports only the six executed families from the
-original workspace into a new destination; it never launches training or republishes
+`tools/export_local_experiments.py` exports only the original six families from the
+workspace into a new destination; it never launches training or republishes
 preparation versions. Tests and upstream references used by the executed snapshots'
 validation are retained inside those snapshots, not listed as extra experiments. Generated
 reports are snapshots and require an explicit later update. SHA256 verification
