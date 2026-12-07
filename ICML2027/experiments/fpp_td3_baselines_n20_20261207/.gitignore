@@ -1,0 +1,6 @@
+outputs/precheck/
+outputs/runs/
+outputs/logs/
+outputs/MAX_TOTAL
+outputs/aborted_*/
+__pycache__/

@@ -1,0 +1,31 @@
+{
+  "steps": 8000,
+  "mse_bit_identical": true,
+  "pal_differs": true,
+  "n_tensors": 30,
+  "config_keys_differing_mse_vs_frozen": {
+    "critic_objective": [
+      "<absent>",
+      "mse"
+    ],
+    "pal_alpha": [
+      "<absent>",
+      0.4
+    ],
+    "pal_min_priority": [
+      "<absent>",
+      1.0
+    ]
+  },
+  "config_keys_differing_pal_vs_mse": {
+    "critic_objective": [
+      "mse",
+      "pal"
+    ]
+  },
+  "patched_code_sha256": "07f7d5bf625c2cf8aac91bc74f57bf404c8018e9ef4add001a58e2d27e098f26",
+  "frozen_code_sha256": "c0b3f45dc7a37b7b689ace1f1a941602d64619fed3af2650d67e867518209c8a",
+  "patch_sha256": "214de9057166d0e50668269a9c4871a86e251b1150a97906c45c3366be3b8d12",
+  "checked": "2026-12-07T05:50:35",
+  "ok": true
+}

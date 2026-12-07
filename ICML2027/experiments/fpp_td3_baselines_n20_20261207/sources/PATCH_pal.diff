@@ -1,0 +1,138 @@
+diff -ruN '--exclude=__pycache__' ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/agent.py sources/pal/code/src/metacog_lite_v0/agent.py
+--- ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/agent.py	2026-07-08 11:36:10.268966296 +0000
++++ sources/pal/code/src/metacog_lite_v0/agent.py	2026-12-07 05:48:21.890275665 +0000
+@@ -8,6 +8,7 @@
+ from torch import nn
+ 
+ from .networks import Actor, Critic
++from .pal import pal_td3_critic_loss
+ 
+ 
+ @dataclass
+@@ -179,6 +180,9 @@
+         policy_delay: int = 2,
+         target_policy_noise: float = 0.2,
+         target_noise_clip: float = 0.5,
++        critic_objective: str = "mse",
++        pal_alpha: float = 0.4,
++        pal_min_priority: float = 1.0,
+     ) -> None:
+         self.device = device
+         self.gamma = float(gamma)
+@@ -187,6 +191,12 @@
+         self.policy_delay = max(1, int(policy_delay))
+         self.target_policy_noise = float(target_policy_noise)
+         self.target_noise_clip = float(target_noise_clip)
++        if critic_objective not in {"mse", "pal"}:
++            raise ValueError(f"unknown critic_objective: {critic_objective}")
++        # "mse" is the unchanged TD3 critic loss; "pal" replaces it with the twin-critic PAL of PAL_TD3
++        self.critic_objective = critic_objective
++        self.pal_alpha = float(pal_alpha)
++        self.pal_min_priority = float(pal_min_priority)
+         self.total_it = 0
+         self.action_low_np = np.asarray(action_low, dtype=np.float32)
+         self.action_high_np = np.asarray(action_high, dtype=np.float32)
+@@ -244,7 +254,12 @@
+         td1 = q1 - target
+         td2 = q2 - target
+         td_abs = torch.minimum(td1.detach().abs(), td2.detach().abs())
+-        critic_loss = (omega_critic * td1.pow(2)).mean() + (omega_critic * td2.pow(2)).mean()
++        if self.critic_objective == "pal":
++            if not bool(torch.all(omega_critic == 1.0)):
++                raise ValueError("PAL cannot be combined with critic sample weights")
++            critic_loss = pal_td3_critic_loss(td1, td2, self.pal_alpha, self.pal_min_priority)
++        else:
++            critic_loss = (omega_critic * td1.pow(2)).mean() + (omega_critic * td2.pow(2)).mean()
+         self.critic_opt.zero_grad(set_to_none=True)
+         critic_loss.backward()
+         nn.utils.clip_grad_norm_(list(self.critic1.parameters()) + list(self.critic2.parameters()), max_norm=10.0)
+diff -ruN '--exclude=__pycache__' ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/config.py sources/pal/code/src/metacog_lite_v0/config.py
+--- ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/config.py	2026-07-08 11:36:10.268966296 +0000
++++ sources/pal/code/src/metacog_lite_v0/config.py	2026-12-07 05:48:21.890479729 +0000
+@@ -101,6 +101,9 @@
+     td3_policy_delay: int = 2
+     td3_target_policy_noise: float = 0.2
+     td3_target_noise_clip: float = 0.5
++    critic_objective: str = "mse"
++    pal_alpha: float = 0.4
++    pal_min_priority: float = 1.0
+ 
+     eval_freq: int = 10_000
+     eval_episodes: int = 20
+diff -ruN '--exclude=__pycache__' ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/pal.py sources/pal/code/src/metacog_lite_v0/pal.py
+--- ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/pal.py	1970-01-01 00:00:00.000000000 +0000
++++ sources/pal/code/src/metacog_lite_v0/pal.py	2026-12-07 05:48:21.872778074 +0000
+@@ -0,0 +1,34 @@
++"""Twin-critic Prioritized Approximation Loss (PAL), following the authors' PAL_TD3.
++
++Reference: third_party/lap_pal/PAL_TD3.py (Fujimoto et al., 2020; MIT license). The piecewise
++constants, including the value at the boundary, are kept as in the reference:
++
++    PAL(x)      = mean( 0.5 * m^alpha * x^2          if |x| <  m
++                        m * |x|^(1 + alpha) / (1 + alpha)   otherwise )
++    critic_loss = (PAL(td1) + PAL(td2)) / mean( max(|td1|, |td2|).clamp(min=m)^alpha ).detach()
++
++with alpha = 0.4 and m = min_priority = 1 in the reference.
++"""
++from __future__ import annotations
++
++import math
++
++import torch
++
++
++def _pal(x: torch.Tensor, alpha: float, min_priority: float) -> torch.Tensor:
++    return torch.where(
++        x.abs() < min_priority,
++        (min_priority ** alpha) * 0.5 * x.pow(2),
++        min_priority * x.abs().pow(1.0 + alpha) / (1.0 + alpha),
++    ).mean()
++
++
++def pal_td3_critic_loss(td1: torch.Tensor, td2: torch.Tensor, alpha: float = 0.4, min_priority: float = 1.0) -> torch.Tensor:
++    if not math.isfinite(alpha) or not 0.0 <= alpha <= 1.0:
++        raise ValueError("PAL alpha must be finite and in [0, 1]")
++    if not math.isfinite(min_priority) or min_priority <= 0:
++        raise ValueError("PAL min_priority must be finite and positive")
++    loss = _pal(td1, alpha, min_priority) + _pal(td2, alpha, min_priority)
++    normalizer = torch.max(td1.abs(), td2.abs()).clamp(min=min_priority).pow(alpha).mean().detach()
++    return loss / normalizer
+diff -ruN '--exclude=__pycache__' ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/trainer.py sources/pal/code/src/metacog_lite_v0/trainer.py
+--- ../../../experiment_FPP/td3_her_baseline_ls512/code/src/metacog_lite_v0/trainer.py	2026-07-08 11:36:10.268966296 +0000
++++ sources/pal/code/src/metacog_lite_v0/trainer.py	2026-12-07 05:48:21.890681408 +0000
+@@ -55,7 +55,12 @@
+             policy_delay=config.td3_policy_delay,
+             target_policy_noise=config.td3_target_policy_noise,
+             target_noise_clip=config.td3_target_noise_clip,
++            critic_objective=config.critic_objective,
++            pal_alpha=config.pal_alpha,
++            pal_min_priority=config.pal_min_priority,
+         )
++    if config.critic_objective != "mse":
++        raise ValueError("critic_objective other than mse is implemented for TD3 only")
+     return DDPGAgent(
+         state_dim=state_dim,
+         action_dim=action_dim,
+diff -ruN '--exclude=__pycache__' ../../../experiment_FPP/td3_her_baseline_ls512/code/src/train_fetch_pick_and_place_lite_v0.py sources/pal/code/src/train_fetch_pick_and_place_lite_v0.py
+--- ../../../experiment_FPP/td3_her_baseline_ls512/code/src/train_fetch_pick_and_place_lite_v0.py	2026-07-08 11:36:10.268966296 +0000
++++ sources/pal/code/src/train_fetch_pick_and_place_lite_v0.py	2026-12-07 05:48:21.890849007 +0000
+@@ -65,6 +65,9 @@
+     parser.add_argument("--td3_policy_delay", type=int, default=2)
+     parser.add_argument("--td3_target_policy_noise", type=float, default=0.2)
+     parser.add_argument("--td3_target_noise_clip", type=float, default=0.5)
++    parser.add_argument("--critic_objective", choices=["mse", "pal"], default="mse")
++    parser.add_argument("--pal_alpha", type=float, default=0.4)
++    parser.add_argument("--pal_min_priority", type=float, default=1.0)
+ 
+     parser.add_argument("--eval_freq", type=int, default=10_000)
+     parser.add_argument("--eval_episodes", type=int, default=20)
+@@ -156,6 +159,9 @@
+         td3_policy_delay=args.td3_policy_delay,
+         td3_target_policy_noise=args.td3_target_policy_noise,
+         td3_target_noise_clip=args.td3_target_noise_clip,
++        critic_objective=args.critic_objective,
++        pal_alpha=args.pal_alpha,
++        pal_min_priority=args.pal_min_priority,
+         eval_freq=args.eval_freq,
+         eval_episodes=args.eval_episodes,
+         checkpoint_every_steps=args.checkpoint_every_steps,
