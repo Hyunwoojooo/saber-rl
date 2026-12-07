@@ -1,49 +1,20 @@
 <section id="weight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">04 · SABER의 규칙</p>
-<h2>해 본 적이 있으면 두 배로 복습한다</h2>
+<p class="eyebrow">04 · SABER · 3단계</p>
+<h2>3단계: 해 본 적이 있으면 두 배로 복습한다</h2>
 </div>
-<div class="legend">
-<div class="key"><div class="sw-on"></div><p class="small">비슷한 상황에서 해 본 행동</p></div>
-<div class="key"><div class="sw-off"></div><p class="small">해 본 적 없는 행동</p></div>
-<div class="key"><div class="sw-now"></div><p class="small">지금 하려는 행동</p></div>
+<div class="stack24">
+<p class="body">ψ가 1이면 비중 2, 0이면 비중 1을 준 뒤, 모든 비중을 묶음의 평균으로 나눈다. 기록 8장으로 해 보면 이렇다.</p>
+<table class="calc">
+<tr class="row-head"><th style="width:22%">묶음 속 기록</th><th style="text-align:center">1</th><th style="text-align:center">2</th><th style="text-align:center">3</th><th style="text-align:center">4</th><th style="text-align:center">5</th><th style="text-align:center">6</th><th style="text-align:center">7</th><th style="text-align:center">8</th></tr>
+<tr><td>해 본 적이 있나 (ψ)</td><td style="color:#B23A0A">1</td><td>0</td><td style="color:#B23A0A">1</td><td>0</td><td>0</td><td style="color:#B23A0A">1</td><td>0</td><td>0</td></tr>
+<tr><td>처음 비중 (1 + ψ)</td><td style="color:#B23A0A">2</td><td>1</td><td style="color:#B23A0A">2</td><td>1</td><td>1</td><td style="color:#B23A0A">2</td><td>1</td><td>1</td></tr>
+<tr><td>맞춘 비중</td><td style="color:#B23A0A">1.45</td><td>0.73</td><td style="color:#B23A0A">1.45</td><td>0.73</td><td>0.73</td><td style="color:#B23A0A">1.45</td><td>0.73</td><td>0.73</td></tr>
+</table>
+<p class="body">평균 비중은 (2 × 3 + 1 × 5) ÷ 8 = 1.375다. 각 비중을 1.375로 나누면 1.45와 0.73이 되고, 그 평균은 다시 1이다.</p>
 </div>
-<div class="pair">
-<div class="card in" style="--i:0">
-<p class="tag-orange">지금 하려는 행동이 해 본 칸에 있다</p>
-<div class="case">
-<div class="grid5">
-<div class="c"></div><div class="c"></div><div class="c"></div><div class="on"></div><div class="c"></div>
-<div class="c"></div><div class="on"></div><div class="on"></div><div class="c"></div><div class="c"></div>
-<div class="c"></div><div class="on"></div><div class="now-on"></div><div class="on"></div><div class="c"></div>
-<div class="c"></div><div class="c"></div><div class="on"></div><div class="c"></div><div class="c"></div>
-<div class="on"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+<div class="callout in" style="--i:2">
+<h3>전체 공부량은 그대로이고, 어디를 더 볼지만 달라진다</h3>
 </div>
-<div class="verdict">
-<p class="small">복습 비중</p>
-<p class="big-orange">×2</p>
-<p class="body">이 기록에서 틀린 정도를 두 배로 반영한다.</p>
-</div>
-</div>
-</div>
-<div class="card in" style="--i:2">
-<p class="tag">지금 하려는 행동이 빈 칸에 있다</p>
-<div class="case">
-<div class="grid5">
-<div class="c"></div><div class="c"></div><div class="c"></div><div class="on"></div><div class="c"></div>
-<div class="c"></div><div class="on"></div><div class="on"></div><div class="c"></div><div class="c"></div>
-<div class="c"></div><div class="on"></div><div class="on"></div><div class="on"></div><div class="c"></div>
-<div class="c"></div><div class="c"></div><div class="on"></div><div class="c"></div><div class="c"></div>
-<div class="on"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="now-off"></div>
-</div>
-<div class="verdict">
-<p class="small">복습 비중</p>
-<p class="big-ink">×1</p>
-<p class="body">이 기록에서 틀린 정도를 그대로 반영한다.</p>
-</div>
-</div>
-</div>
-</div>
-<p class="body in" style="--i:3">식으로 쓰면 <b>비중 = 1 + ψ</b> (ψ는 1 또는 0). 그다음 평균이 1이 되도록 맞춰서 전체 공부량은 그대로 둔다.</p>
-<aside>규칙은 간단합니다. 그림의 표는 가능한 행동을 칸으로 나눈 것이고, 실제로는 행동의 각 방향을 다섯 칸씩 나눕니다. 여기서는 보기 쉽게 2차원으로 그렸습니다. 짙은 칸은 비슷한 상황에서 과거에 해 본 행동이고, 주황 테두리는 지금 선수가 하려는 행동입니다. 주황 테두리가 짙은 칸 위에 있으면, 그리고 그 상황의 기록이 4개 이상이면, 해 본 적이 있다고 판단하고 그 기록의 비중을 2로 줍니다. 빈 칸이면 비중은 1 그대로입니다. 식으로는 1 더하기 프사이인데, 프사이는 있으면 1, 없으면 0인 표시입니다. 마지막으로 비중의 평균이 1이 되도록 전체를 나눕니다. 공부하는 총량은 그대로 두고, 어디를 더 꼼꼼히 볼지만 바꾸는 것입니다. 기록을 뽑는 방법, HER, 선수가 배우는 방법은 하나도 바꾸지 않습니다. 코치의 복습 비중만 바뀝니다.</aside>
+<aside>셋째 단계는 비중을 주는 일입니다. 프사이가 1인 기록에는 비중 2, 0인 기록에는 비중 1을 줍니다. 식으로는 비중 = 1 + ψ입니다. 그런데 이대로 두면 전체 공부량이 늘어난 셈이 됩니다. 그래서 묶음의 평균 비중으로 모두 나눕니다. 기록 8장짜리 예시를 보겠습니다. 3장이 해 본 적이 있는 기록입니다. 처음 비중을 더하면 11, 평균은 1.375입니다. 각 비중을 1.375로 나누면 1.45와 0.73이 됩니다. 다시 더하면 8, 평균은 1입니다. 해 본 적이 있는 기록은 평소보다 더, 없는 기록은 평소보다 덜 보게 되지만 버리는 기록은 없습니다. 코치는 오차의 제곱에 이 비중을 곱해서 평균을 내고, 그 값을 줄이도록 공부합니다. 실제 묶음은 8장이 아니라 256장입니다.</aside>
 </section>

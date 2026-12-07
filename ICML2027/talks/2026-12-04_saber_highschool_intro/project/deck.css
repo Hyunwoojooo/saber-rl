@@ -127,7 +127,7 @@ p { font-size: 32px; line-height: 1.45; }
 /* 05 result */
 .split { display: flex; gap: 64px; }
 .chart-card {
-  width: 600px; flex: none;
+  width: 600px; flex: none; box-sizing: border-box;
   background: #FFFDF8;
   border: 2px solid #E0D9C8;
   border-radius: 24px;
@@ -145,3 +145,104 @@ p { font-size: 32px; line-height: 1.45; }
 .center { text-align: center; }
 .points { flex: 1; display: flex; flex-direction: column; gap: 36px; }
 .point { display: flex; flex-direction: column; gap: 8px; }
+
+/* generic blocks */
+.stack12 { display: flex; flex-direction: column; gap: 12px; }
+.stack24 { display: flex; flex-direction: column; gap: 24px; }
+.three { display: flex; gap: 32px; }
+.panel {
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.num-c {
+  flex: none;
+  width: 56px; height: 56px; line-height: 56px;
+  text-align: center; border-radius: 28px;
+  background: #1B2440; color: #F7F4EC;
+  font-size: 32px; font-weight: 700;
+}
+
+/* task: number tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.tile {
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 32px 40px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.tile-num { width: 340px; flex: none; font-family: 'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-size: 120px; line-height: 1.1; color: #1B2440; }
+.tile-text { flex: 1; font-size: 32px; line-height: 1.45; color: #47506A; }
+
+/* replay: one record, three steps */
+.record-card {
+  width: 680px; flex: none; align-self: flex-start; box-sizing: border-box;
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.row { display: flex; gap: 24px; align-items: baseline; }
+.row-key { width: 110px; flex: none; font-size: 32px; font-weight: 700; line-height: 1.45; color: #1B2440; }
+.steps-col { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.step {
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 24px 32px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.step-text { display: flex; flex-direction: column; gap: 4px; }
+
+/* gap: actions on one axis */
+.axis { position: relative; width: 720px; height: 150px; }
+.axis-label { position: absolute; font-size: 24px; line-height: 1.45; text-align: center; color: #47506A; }
+.axis-label-now { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #B23A0A; }
+
+/* context: six features, one ruler */
+.wide-card {
+  width: 800px; flex: none; box-sizing: border-box;
+  background: #FFFDF8;
+  border: 2px solid #E0D9C8;
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.chip { font-size: 32px; line-height: 1.45; padding: 14px 24px; border-radius: 16px; background: #EFEADD; color: #1B2440; }
+.ruler { position: relative; width: 708px; height: 150px; }
+.seg { position: absolute; top: 44px; width: 96px; height: 56px; border-radius: 8px; background: #E4DECF; }
+.seg-hit { position: absolute; top: 44px; width: 96px; height: 56px; border-radius: 8px; background: #F0763A; }
+.tick { position: absolute; top: 106px; width: 80px; font-size: 24px; line-height: 1.45; text-align: center; color: #47506A; }
+.ruler-note { position: absolute; top: 0px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #B23A0A; }
+
+/* tables */
+.calc { width: 100%; font-size: 32px; line-height: 1.45; color: #1B2440; }
+.row-head { background: #EFEADD; }
+.row-hit { background: #FBE3D4; }
+
+/* closing */
+.closing { background: #1B2440; color: #F7F4EC; justify-content: center; gap: 40px; }
+.close-row { display: flex; gap: 28px; align-items: center; }
+.num-light {
+  flex: none;
+  width: 56px; height: 56px; line-height: 56px;
+  text-align: center; border-radius: 28px;
+  background: #F0763A; color: #1B2440;
+  font-size: 32px; font-weight: 700;
+}
+.lead-light { font-size: 44px; font-weight: 700; line-height: 1.35; color: #F7F4EC; }
