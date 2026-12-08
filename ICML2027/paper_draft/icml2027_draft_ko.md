@@ -80,6 +80,11 @@ HER 주변의 방법들은 학습 과정의 서로 다른 지점에 개입한다
 
 ## 3. 방법
 
+<figure>
+<img src="figures/fig1_method.svg" alt="SABER 방법 개요">
+<figcaption><b>그림 1. SABER가 표본 하나에 하는 일.</b> (a) HER로 목표를 바꿔 붙인 표본 i에는 두 행동이 있다. critic은 replay 행동 a<sub>i</sub><sup>r</sup>에서 target y<sub>i</sub>에 맞춰지고(residual δ<sub>i</sub>), actor는 정책 행동 a<sub>i</sub><sup>π</sup>에서 critic 값을 읽는다. (b) SABER는 표본 i와 같은 context에 속하는 replay 전이 I<sub>i</sub>의 행동 가운데, 정책 행동과 같은 칸에 있는 것이 있는지 확인한다. 있으면 ψ<sub>i</sub> = 1, 없으면 0이다. 그림은 행동의 두 차원만 보인 것이고, 두 격자의 replay 행동은 같다. (c) ψ<sub>i</sub> = 1인 표본의 가중을 2로, 나머지를 1로 두고 minibatch 평균으로 나눈다. 예시는 열 개 가운데 세 개가 ψ<sub>i</sub> = 1인 경우이며, 점선은 모든 계수가 1인 HER다. 표본 추출, target, actor 갱신은 바꾸지 않는다.</figcaption>
+</figure>
+
 ### 3.1 설정: 두 개의 행동
 
 목표 조건부 MDP에서 에이전트는 관측 o와 목표 g를 입력 x = (o, g)로 받는다. 보상은 도달한 목표가 g에서 ε 이내이면 0, 아니면 −1이다. future HER는 전이 하나를 뽑은 뒤, 같은 에피소드의 나중 시점에 도달한 목표로 g를 바꾸고 보상을 다시 계산한다. 이렇게 만든 표본 i의 입력을 x<sub>i</sub>, backbone(DDPG, TD3, SAC)이 만드는 Bellman target을 y<sub>i</sub>라고 하자.
@@ -404,7 +409,7 @@ HER가 목표와 표본을 정한 뒤에도, 뽑힌 residual들 사이에 critic
 5. **PAL, APER.** 리뷰가 요구한 비교다. 본문에는 없다. PAL은 DrawerOpen–DDPG 10쌍 결과가 `main`에 있고(SABER − PAL +0.107 [−0.153, +0.358]), FPP–TD3의 PER·HGR·PAL 비교(seed 11–30)는 12-07에 시작했다.
 6. **3.3절의 수위.** 이 초안은 가설을 "성능이 더 빨리 오른다"로만 썼다. "정책 행동에서 critic이 더 정확해진다"는 표현은 쓰지 않았다. 리뷰 이후의 측정에서 지지되지 않았기 때문이다.
 7. **Tail의 표현.** "최근 512개"라고 쓰지 않는다. 색인 순서의 끝이고, 정확한 최근 순서가 아니다.
-8. **그림.** 그림 1은 두 행동의 경로(조회에 쓰는 정책 행동, 회귀에 쓰는 replay 행동)가 따로 보이도록 다시 그려야 한다. 이 초안에는 그림을 넣지 않았다.
+8. **그림.** 그림 1은 새로 그린 초안이다(`figures/build_fig1_method.py`). AAAI 그림에 있던 pipeline 상자는 뺐다. 알고리즘 1이 같은 내용을 줄 단위로 보여 주기 때문이다. 그림 안의 글자는 영어 원고에 그대로 쓰려고 영어로 두었다. 나머지 그림(학습 곡선, seed별 차이, 배정 비교)은 아직 넣지 않았다.
 9. **4.5절의 범위.** 배정 비교는 두 조건(DrawerOpen–DDPG, FPP–TD3)을 모두 넣었다. 하나만 넣을 수도 있다.
 10. **표 8.** 제출본에서는 보충 자료에 있던 표다. "왜 support인가"에 답하는 자료여서 본문으로 올렸다. 빼도 4.5절은 성립한다.
 

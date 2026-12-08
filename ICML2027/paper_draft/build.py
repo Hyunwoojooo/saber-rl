@@ -59,6 +59,9 @@ table.algo td:last-child { width: 9.5rem; color: #666; font-size: .82rem; }
 table.algo td.in { padding-left: 1.6rem; }
 table.algo tr.saber td { background: #f7f1e8; }
 sub, sup { font-size: .72em; line-height: 0; }
+figure { margin: 1.1rem 0 1.3rem; break-inside: avoid; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: .88rem; line-height: 1.6; margin-top: .55rem; text-align: justify; }
 @media print { body { margin: 0; padding: 0; max-width: none; } }
 """
 
@@ -70,6 +73,9 @@ def main() -> int:
     # keep intervals and mean ± SD on one line; "Top-k" must not break at the hyphen
     body = re.sub(r"\[[−+]?\d\.\d+, [−+]?\d\.\d+\]|\d\.\d+ ± \d\.\d+", lambda m: f'<span class="nw">{m.group(0)}</span>', body)
     body = body.replace("Top-k", "Top\u2011k")
+    # inline SVG figures so the HTML stays a single file
+    body = re.sub(r'<img[^>]*\bsrc="(figures/[^"]+\.svg)"[^>]*>',
+                  lambda m: (HERE / m.group(1)).read_text(encoding="utf-8"), body)
     html = (f"<!DOCTYPE html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\">"
             f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"<title>{title}</title><style>{CSS}</style></head><body>\n{body}\n</body></html>\n")
