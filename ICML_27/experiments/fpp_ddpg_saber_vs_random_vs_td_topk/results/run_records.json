@@ -1,0 +1,8402 @@
+[
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T14:59:59.842641+00:00",
+      "profile": "production",
+      "seed": 1,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T07:50:08.461121+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 1,
+        "env_seed": 1,
+        "eval_seed": 10001,
+        "numpy_seed": 1,
+        "torch_seed": 1,
+        "weight_seed": 20001
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25787.807124028914,
+      "eval_AUC_success": 0.6358585858585859,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T15:05:29.709839+00:00",
+      "profile": "production",
+      "seed": 1,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T07:50:08.463686+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 1,
+        "env_seed": 1,
+        "eval_seed": 10001,
+        "numpy_seed": 1,
+        "torch_seed": 1,
+        "weight_seed": 20001
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26117.70923503209,
+      "eval_AUC_success": 0.6325757575757576,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T15:19:30.413858+00:00",
+      "profile": "production",
+      "seed": 1,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T07:50:08.474705+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 1,
+        "env_seed": 1,
+        "eval_seed": 10001,
+        "numpy_seed": 1,
+        "torch_seed": 1,
+        "weight_seed": 20001
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26958.341438994743,
+      "eval_AUC_success": 0.5128787878787879,
+      "final_eval_env_success": 0.9
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T15:08:17.179280+00:00",
+      "profile": "production",
+      "seed": 2,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T07:50:08.474685+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 2,
+        "env_seed": 2,
+        "eval_seed": 10002,
+        "numpy_seed": 2,
+        "torch_seed": 2,
+        "weight_seed": 20002
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26285.17779759597,
+      "eval_AUC_success": 0.5376262626262627,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T15:08:15.092603+00:00",
+      "profile": "production",
+      "seed": 2,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T07:50:08.463653+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 2,
+        "env_seed": 2,
+        "eval_seed": 10002,
+        "numpy_seed": 2,
+        "torch_seed": 2,
+        "weight_seed": 20002
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26283.065095646307,
+      "eval_AUC_success": 0.5982323232323232,
+      "final_eval_env_success": 0.9
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T15:10:34.538624+00:00",
+      "profile": "production",
+      "seed": 2,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T07:50:08.489540+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 2,
+        "env_seed": 2,
+        "eval_seed": 10002,
+        "numpy_seed": 2,
+        "torch_seed": 2,
+        "weight_seed": 20002
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26422.463757396676,
+      "eval_AUC_success": 0.6603535353535354,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T22:16:30.271332+00:00",
+      "profile": "production",
+      "seed": 3,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T15:00:03.678360+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 3,
+        "env_seed": 3,
+        "eval_seed": 10003,
+        "numpy_seed": 3,
+        "torch_seed": 3,
+        "weight_seed": 20003
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26183.746113448404,
+      "eval_AUC_success": 0.6017676767676767,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T22:24:45.432186+00:00",
+      "profile": "production",
+      "seed": 3,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T15:05:33.769537+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 3,
+        "env_seed": 3,
+        "eval_seed": 10003,
+        "numpy_seed": 3,
+        "torch_seed": 3,
+        "weight_seed": 20003
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26348.872672264464,
+      "eval_AUC_success": 0.5674242424242424,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T22:32:06.463221+00:00",
+      "profile": "production",
+      "seed": 3,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T15:08:18.803757+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 3,
+        "env_seed": 3,
+        "eval_seed": 10003,
+        "numpy_seed": 3,
+        "torch_seed": 3,
+        "weight_seed": 20003
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26625.009436567314,
+      "eval_AUC_success": 0.6426767676767676,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T22:18:12.077112+00:00",
+      "profile": "production",
+      "seed": 4,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T15:08:20.804256+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 4,
+        "env_seed": 4,
+        "eval_seed": 10004,
+        "numpy_seed": 4,
+        "torch_seed": 4,
+        "weight_seed": 20004
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25788.50761427451,
+      "eval_AUC_success": 0.6868686868686869,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T22:28:39.769123+00:00",
+      "profile": "production",
+      "seed": 4,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T15:10:37.865647+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 4,
+        "env_seed": 4,
+        "eval_seed": 10004,
+        "numpy_seed": 4,
+        "torch_seed": 4,
+        "weight_seed": 20004
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26279.254361703992,
+      "eval_AUC_success": 0.5792929292929293,
+      "final_eval_env_success": 0.9
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-07T22:39:54.383618+00:00",
+      "profile": "production",
+      "seed": 4,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T15:19:34.012093+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 4,
+        "env_seed": 4,
+        "eval_seed": 10004,
+        "numpy_seed": 4,
+        "torch_seed": 4,
+        "weight_seed": 20004
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26417.483825298026,
+      "eval_AUC_success": 0.6075757575757575,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T05:27:36.633932+00:00",
+      "profile": "production",
+      "seed": 5,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T22:16:34.155204+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 5,
+        "env_seed": 5,
+        "eval_seed": 10005,
+        "numpy_seed": 5,
+        "torch_seed": 5,
+        "weight_seed": 20005
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25859.65139211435,
+      "eval_AUC_success": 0.5232323232323233,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T11:03:06.404351+00:00",
+      "profile": "production",
+      "seed": 5,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T22:18:16.184051+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 5,
+        "env_seed": 5,
+        "eval_seed": 10005,
+        "numpy_seed": 5,
+        "torch_seed": 5,
+        "weight_seed": 20005
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 45887.43955341261,
+      "eval_AUC_success": 0.04217171717171717,
+      "final_eval_env_success": 0.0
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T05:34:02.029639+00:00",
+      "profile": "production",
+      "seed": 5,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T22:24:49.298298+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 5,
+        "env_seed": 5,
+        "eval_seed": 10005,
+        "numpy_seed": 5,
+        "torch_seed": 5,
+        "weight_seed": 20005
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25749.980533317663,
+      "eval_AUC_success": 0.5464646464646464,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T05:37:18.853867+00:00",
+      "profile": "production",
+      "seed": 6,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T22:28:43.367068+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 6,
+        "env_seed": 6,
+        "eval_seed": 10006,
+        "numpy_seed": 6,
+        "torch_seed": 6,
+        "weight_seed": 20006
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25712.84484503977,
+      "eval_AUC_success": 0.5545454545454546,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T05:42:12.632182+00:00",
+      "profile": "production",
+      "seed": 6,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T22:32:10.432247+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 6,
+        "env_seed": 6,
+        "eval_seed": 10006,
+        "numpy_seed": 6,
+        "torch_seed": 6,
+        "weight_seed": 20006
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25799.518643423915,
+      "eval_AUC_success": 0.5873737373737373,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T05:49:45.222482+00:00",
+      "profile": "production",
+      "seed": 6,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-07T22:39:58.547868+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 6,
+        "env_seed": 6,
+        "eval_seed": 10006,
+        "numpy_seed": 6,
+        "torch_seed": 6,
+        "weight_seed": 20006
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25783.891920233145,
+      "eval_AUC_success": 0.6414141414141414,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T12:32:45.392215+00:00",
+      "profile": "production",
+      "seed": 7,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T05:27:40.433888+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 7,
+        "env_seed": 7,
+        "eval_seed": 10007,
+        "numpy_seed": 7,
+        "torch_seed": 7,
+        "weight_seed": 20007
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25502.13323109504,
+      "eval_AUC_success": 0.5376262626262627,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T12:49:31.645659+00:00",
+      "profile": "production",
+      "seed": 7,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T05:34:05.559375+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 7,
+        "env_seed": 7,
+        "eval_seed": 10007,
+        "numpy_seed": 7,
+        "torch_seed": 7,
+        "weight_seed": 20007
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26123.40041609388,
+      "eval_AUC_success": 0.5068181818181818,
+      "final_eval_env_success": 0.9
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T12:59:02.943526+00:00",
+      "profile": "production",
+      "seed": 7,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T05:37:22.623076+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 7,
+        "env_seed": 7,
+        "eval_seed": 10007,
+        "numpy_seed": 7,
+        "torch_seed": 7,
+        "weight_seed": 20007
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26497.50075614918,
+      "eval_AUC_success": 0.5252525252525253,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T12:55:18.146318+00:00",
+      "profile": "production",
+      "seed": 8,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T05:42:16.707952+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 8,
+        "env_seed": 8,
+        "eval_seed": 10008,
+        "numpy_seed": 8,
+        "torch_seed": 8,
+        "weight_seed": 20008
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25978.669595381245,
+      "eval_AUC_success": 0.4919191919191919,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T12:56:36.550135+00:00",
+      "profile": "production",
+      "seed": 8,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T05:49:48.826192+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 8,
+        "env_seed": 8,
+        "eval_seed": 10008,
+        "numpy_seed": 8,
+        "torch_seed": 8,
+        "weight_seed": 20008
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25604.945053112693,
+      "eval_AUC_success": 0.5924242424242424,
+      "final_eval_env_success": 0.85
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T18:37:55.007833+00:00",
+      "profile": "production",
+      "seed": 8,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T11:03:10.285024+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 8,
+        "env_seed": 8,
+        "eval_seed": 10008,
+        "numpy_seed": 8,
+        "torch_seed": 8,
+        "weight_seed": 20008
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 27282.089612108655,
+      "eval_AUC_success": 0.3707070707070707,
+      "final_eval_env_success": 0.55
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T19:40:33.256377+00:00",
+      "profile": "production",
+      "seed": 9,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T12:32:49.827132+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 9,
+        "env_seed": 9,
+        "eval_seed": 10009,
+        "numpy_seed": 9,
+        "torch_seed": 9,
+        "weight_seed": 20009
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25660.75999345444,
+      "eval_AUC_success": 0.6005050505050505,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T20:11:04.125641+00:00",
+      "profile": "production",
+      "seed": 9,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T12:49:36.119231+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 9,
+        "env_seed": 9,
+        "eval_seed": 10009,
+        "numpy_seed": 9,
+        "torch_seed": 9,
+        "weight_seed": 20009
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26485.27688705828,
+      "eval_AUC_success": 0.523989898989899,
+      "final_eval_env_success": 0.9
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T20:12:35.814781+00:00",
+      "profile": "production",
+      "seed": 9,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T12:55:22.194461+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 9,
+        "env_seed": 9,
+        "eval_seed": 10009,
+        "numpy_seed": 9,
+        "torch_seed": 9,
+        "weight_seed": 20009
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26230.970505630597,
+      "eval_AUC_success": 0.5396464646464646,
+      "final_eval_env_success": 1.0
+    }
+  },
+  {
+    "status": {
+      "arm": "support",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T20:03:11.945113+00:00",
+      "profile": "production",
+      "seed": 10,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T12:56:40.233042+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 10,
+        "env_seed": 10,
+        "eval_seed": 10010,
+        "numpy_seed": 10,
+        "torch_seed": 10,
+        "weight_seed": 20010
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 25589.043202048168,
+      "eval_AUC_success": 0.6323232323232323,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "random",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-08T20:12:33.697293+00:00",
+      "profile": "production",
+      "seed": 10,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T12:59:07.258514+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 10,
+        "env_seed": 10,
+        "eval_seed": 10010,
+        "numpy_seed": 10,
+        "torch_seed": 10,
+        "weight_seed": 20010
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 26003.770780238323,
+      "eval_AUC_success": 0.6429292929292929,
+      "final_eval_env_success": 0.95
+    }
+  },
+  {
+    "status": {
+      "arm": "td_topk",
+      "cell": "fpp_ddpg",
+      "checkpoint_continuation": false,
+      "finished_utc": "2026-12-09T00:16:40.657194+00:00",
+      "profile": "production",
+      "seed": 10,
+      "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "started_utc": "2026-12-08T18:37:58.906444+00:00",
+      "status": "complete"
+    },
+    "config": {
+      "M_B": 16,
+      "M_Q_min": 4,
+      "N_gap_min": 128,
+      "N_local_min": 4,
+      "U_PER_max": 2.0,
+      "U_P_max": 1.0,
+      "U_TD_max": 1.0,
+      "action_bins_per_dim": 5,
+      "actor_lr": 0.0003,
+      "apple_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "apple_z_bins": [
+        0.75,
+        0.85,
+        1.0
+      ],
+      "backend": null,
+      "batch_size": 256,
+      "buffer_capacity": 300000,
+      "checkpoint_every_steps": 50000,
+      "control_mode": null,
+      "critic_lr": 0.0003,
+      "d_contact": 0.08,
+      "d_goal_near": 0.05,
+      "d_reach": 0.08,
+      "device": "cuda",
+      "ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "env_id": "FetchPickAndPlace-v4",
+      "eps": 1e-08,
+      "eps_G": 1e-06,
+      "eps_PER": 1e-06,
+      "eval_episodes": 20,
+      "eval_freq": 10000,
+      "gamma": 0.98,
+      "gap_q_high": 0.95,
+      "gap_q_low": 0.6,
+      "gap_window": 50000,
+      "grip_close_thresh": 0.04,
+      "hand_apple_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "her_ratio": 0.8,
+      "hidden_dim": 256,
+      "horizon_bins": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "l2_action_penalty": 0.0,
+      "lambda_P": 1.0,
+      "lambda_TD": 1.0,
+      "lambda_support": 1.0,
+      "local_scan_cache_enabled": true,
+      "local_scan_cache_max_entries": 50000,
+      "local_search_max": 512,
+      "log_every_steps": 1000,
+      "max_episode_steps": 50,
+      "method": "b3_support_runtime_opt",
+      "noise_std": 0.2,
+      "num_envs": 1,
+      "obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "obs_mode": "state",
+      "per_alpha": 0.6,
+      "pick_cube_goal_bins": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_cube_tcp_cube_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_cube_z_bins": [
+        0.04,
+        0.07,
+        0.1,
+        0.15,
+        0.25,
+        0.4
+      ],
+      "pick_cube_z_lift_min": null,
+      "pick_gripper_gap_bins": [
+        0.02,
+        0.05,
+        0.08
+      ],
+      "pick_hand_obj_bins": [
+        0.03,
+        0.05,
+        0.08,
+        0.12,
+        0.2,
+        0.4
+      ],
+      "pick_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "pick_object_z_bins": [
+        0.43,
+        0.48,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "policy_action_radius": 0.35,
+      "policy_support_mode": "bin",
+      "push_t_ang_vel_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "push_t_ang_vel_thresh": 0.1,
+      "push_t_contact_thresh": 0.06,
+      "push_t_obj_goal_dist_bins": [
+        0.03,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "push_t_obj_speed_bins": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "push_t_pos_near_thresh": 0.05,
+      "push_t_pos_success_thresh": 0.05,
+      "push_t_rot_err_bins_rad": [
+        0.15,
+        0.3,
+        0.52,
+        0.78,
+        1.57,
+        3.14
+      ],
+      "push_t_rot_large_thresh": 0.5235987755982988,
+      "push_t_rot_near_thresh": 0.2617993877991494,
+      "push_t_rot_success_thresh": 0.2617993877991494,
+      "push_t_rot_weight": 0.25,
+      "push_t_speed_thresh": 0.03,
+      "push_t_tcp_obj_bins": [
+        0.03,
+        0.06,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "render": false,
+      "resolved_env_id": "FetchPickAndPlace-v4",
+      "resume": false,
+      "resume_path": null,
+      "reward_type": "sparse",
+      "robot_uids": "panda",
+      "run_name": "run",
+      "save_step_checkpoints": false,
+      "seeds": {
+        "action_noise_seed": 10,
+        "env_seed": 10,
+        "eval_seed": 10010,
+        "numpy_seed": 10,
+        "torch_seed": 10,
+        "weight_seed": 20010
+      },
+      "sim_backend": null,
+      "slide_d_contact": 0.08,
+      "slide_d_goal_near": 0.05,
+      "slide_ee_obj_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_obj_goal_bins": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "slide_obj_speed_bins": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "slide_v_fast": 0.15,
+      "slide_v_slide_min": 0.05,
+      "slide_vel_align_bins": [
+        -0.5,
+        0.0,
+        0.5,
+        0.8
+      ],
+      "smoke": false,
+      "start_steps": 10000,
+      "success_terminates": false,
+      "support_cache_enabled": true,
+      "support_cache_max_entries": 200000,
+      "support_scan_mode": "deterministic_tail_v1",
+      "support_short_circuit": true,
+      "task_name": "fetch_pick_and_place",
+      "tau": 0.005,
+      "terminal_convention": {
+        "success_terminates": false,
+        "timeout_bootstrap": true
+      },
+      "thread_hint": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "timeout_bootstrap": true,
+      "total_steps": 1000000,
+      "unrestricted_candidate_std": 0.5,
+      "updates_per_step": 1,
+      "validate_random_policy_steps": 200,
+      "validate_steps": 200,
+      "verify_runtime_optimization": false,
+      "warmup_steps": 5000,
+      "weight_scope": "critic_only",
+      "weighting_mode": "batch_norm",
+      "z_lift_min": 0.48
+    },
+    "summary": {
+      "total_steps": 1000000,
+      "total_updates": 995001,
+      "runtime_total_sec": 20319.042814769782,
+      "eval_AUC_success": 0.6916666666666667,
+      "final_eval_env_success": 1.0
+    }
+  }
+]

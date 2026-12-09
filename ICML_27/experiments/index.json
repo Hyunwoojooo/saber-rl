@@ -1,6 +1,6 @@
 {
-  "snapshot_utc": "2026-12-07T05:06:34.279660+00:00",
-  "snapshot_kst": "2026-12-07T14:06:34.279660+09:00",
+  "snapshot_utc": "2026-12-09T05:11:16.492818+00:00",
+  "snapshot_kst": "2026-12-09T14:11:16.492818+09:00",
   "experiments": [
     {
       "directory": "draweropen_ddpg_saber_vs_random_vs_td_topk",
@@ -8,6 +8,13 @@
       "status": "completed",
       "new_production_runs_planned": 30,
       "source_file_count": 62
+    },
+    {
+      "directory": "fpp_ddpg_saber_vs_random_vs_td_topk",
+      "title": "FetchPickAndPlace / DDPG: SABER vs Random vs TD-error Top-k",
+      "status": "completed",
+      "new_production_runs_planned": 30,
+      "source_file_count": 46
     },
     {
       "directory": "fpp_td3_saber_vs_random_vs_td_topk",
@@ -53,8 +60,8 @@
     }
   ],
   "training_counts": {
-    "planned": 120,
-    "completed": 120,
+    "planned": 150,
+    "completed": 150,
     "running": 0,
     "pending": 0
   },

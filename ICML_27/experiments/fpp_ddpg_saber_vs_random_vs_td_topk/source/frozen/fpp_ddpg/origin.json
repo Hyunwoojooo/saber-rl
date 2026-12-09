@@ -1,0 +1,5 @@
+{
+  "commit": "3931fa85ee5b362d48e6f1f457bec41217dfe9e3",
+  "package": "experiment_FPP/b3_critic_only_runtime_opt_v4_ls512/code/src/metacog_lite_v0/",
+  "reference": "experiment_FPP/runs/b3_critic_only_runtime_opt_v4_ls512/fetch_pick_and_place_b3_critic_only_runtime_opt_v4_ls512_s1_1000000_ls512"
+}

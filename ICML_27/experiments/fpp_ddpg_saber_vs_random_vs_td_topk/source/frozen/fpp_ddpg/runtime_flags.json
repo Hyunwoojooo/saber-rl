@@ -1,0 +1,5 @@
+{
+  "numba_support_scan": true,
+  "support_diagnostic_audit_interval": 100,
+  "support_predicate_early_exit": true
+}
