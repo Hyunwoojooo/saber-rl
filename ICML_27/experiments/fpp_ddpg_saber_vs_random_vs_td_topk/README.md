@@ -13,7 +13,7 @@ No earlier runs or checkpoints were reused.
 
 | Paired AUC contrast | Mean difference | Positive pairs | Pointwise 95% CI | Bonferroni 97.5% CI |
 | --- | ---: | ---: | ---: | ---: |
-| SABER minus Random | +0.052904 | 7/10 | [-0.023513, +0.160734] | [-0.029369, +0.182708] |
+| SABER minus Random | +0.052904 | 6/10 | [-0.023513, +0.160734] | [-0.029369, +0.182708] |
 | SABER minus TD-error Top-k | +0.006364 | 5/10 | [-0.043687, +0.057754] | [-0.050934, +0.064698] |
 
 SABER has the highest mean AUC in this cohort. Both paired intervals include
