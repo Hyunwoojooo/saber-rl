@@ -1,0 +1,23 @@
+{
+  "cells": [
+    "drawerclose_td3",
+    "draweropen_sac",
+    "drawerclose_sac"
+  ],
+  "environment_reference": {
+    "original_record": "DrawerClose DDPG CUDA smoke (same matrix, not a smoke certificate for these cohorts)",
+    "reference_json_sha256": "b48800dbb853183ba2b17b425ab89457b65c1c807f157f6cf8c9d3d11c02706e",
+    "requirements_sha256": "7eb815a2299683f413cf6538c5400dc3619e79339b1bec51e14622507f24b9c8"
+  },
+  "exact_source_files": 142,
+  "original_matrix": "2026-12-07_support_assignment_matrix_fpp1m_drawer2m",
+  "original_source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+  "redactions": {
+    "frozen/drawerclose_td3/reference_config.json": {
+      "omitted_key": "output_root",
+      "original_sha256": "daa7167a3f5c58271b907b23de6271926ba47bf9b63fa9e737f8ee3382f33579",
+      "published_sha256": "80cf6498ad4b63c92ae341e6e05880c11f81d69f6464f6d19541583f3ef931b7"
+    }
+  },
+  "snapshot_manifest_sha256": "a0385fe873311e0bfae3df27fa5aff6cc1c7b6137cc83836720b85515925ff0b"
+}
