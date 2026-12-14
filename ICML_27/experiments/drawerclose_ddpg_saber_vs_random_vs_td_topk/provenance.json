@@ -1,0 +1,123 @@
+{
+  "snapshot_utc": "2026-12-14T03:10:34.553034+00:00",
+  "finished_utc": "2026-12-13T08:20:26.083659+00:00",
+  "original_directory": "experiments_post_review/2026-12-07_support_assignment_matrix_fpp1m_drawer2m",
+  "source_policy": "Shared execution files and DrawerClose DDPG slice of the frozen matrix, not a standalone training queue.",
+  "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+  "source_files_sha256": {
+    "README.md": "e7f8538aa230ce6a42f28bfa8a8ad3d84390bf56a2c5921f804bc9411e0d4955",
+    "analysis.py": "f7a817716c44874d0e099944967fee04933f52709be3e2f5e38ae970ea321328",
+    "assignment.py": "36c02d078f8df7bafe178a2f9d9383639685ac7b129c7c926eda6cbe94ab96ea",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/__init__.py": "45f7b6fa7df24becccb4518e501631b4ab035e54731d847374d229cf02c73aae",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/agent.py": "ed508375f05c66cd1bf5bd687afb740feafd18f669cf04c9f4f85e22ca671526",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/config.py": "8ed79c1dfa269e7bffeab67b445ea3b4ff7c3e6c6761ae4109d95e3d7eda71e6",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/envs.py": "72c2dff8dc16c330b1d82f310ebb5a50b69ac7c3446292e5d48c8dfa988057e8",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/envs_maniskill.py": "7bd59df5269f2c75d470430ff02a0737a2cceb63ad902ddf6fab9230f30c8390",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/io_utils.py": "066ad2ebf749be17a86cc30c89f04c8e59bfe378b7a620f50070e59ff02cc05e",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/networks.py": "cc4fc92714008c5208abf8a60531f79ac0d359e1db129842943624bde0a024c3",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/numba_support_scan_drawer_open.py": "b46bbbce00e47a1eb6f26b40d575ffbeabcde879a8608c81e848c3bce30fbb36",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/numba_support_scan_fpp.py": "f1118b572946dc6b9ebe662353e4134e5ca47db413c70201ad569803dbd56ec9",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/replay.py": "ab57b65983f988abd5fda3709fda08ba61960b4e4c9bd35b27429bda7d8b0363",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_drawer_close.py": "453c85555181e58dfa1ecd28af8bd1a886d9e969fa524c620844b07f8c17c296",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_drawer_open.py": "f06339262d30a7d1f51880195057374a656c3e7dbedcde72be20de6a47972a6a",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_fetch_pick_and_place.py": "7581cc5cde139355617a426d2b10f3e51c72ffe67953bfed1be10a8aaebf9318",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_fetch_push.py": "63359e03725fccfca5e916183ccef93b28d5622f965a073c23a532400da9192e",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_fetch_slide.py": "9929f00b7389f477e24edc1f55560dd7ce0e641474222a95dc7e3233c022550d",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_pick_cube.py": "f7ac878d5d8fc54598d9999fb0a2ec7f0a34bab7af435384bff74becbfb5ae23",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_push_t.py": "cb867e0e289f4a4dcc90183c2beff730cb6c78f0f5c1138d8cf096b1456875c2",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/task_unitree_apple.py": "b9bf6d6381a526830f474d7af214061f7439f5b77c6b48e1d3196fa228ffdcb8",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/trainer.py": "48bc1dfc5e035e92de2bdf432a79b424668b75e5a74de8b18dc399a4e66f0c8d",
+    "frozen/drawerclose_ddpg/live/metacog_lite_v0/weights.py": "e061a2fbaa5328975a4990ed59f1841df991a326422c0937605c6a3e626153b0",
+    "frozen/drawerclose_ddpg/origin.json": "6f7efc2e7758d8346b88dfbd1515d922989e405214d5efb2da957423498f2b21",
+    "frozen/drawerclose_ddpg/reference_config.json": "80cf6498ad4b63c92ae341e6e05880c11f81d69f6464f6d19541583f3ef931b7",
+    "frozen/drawerclose_ddpg/reference_env_snapshot.json": "1aa404ecbbd3b091d297a0a540aea20f1015a5feb5c325b6315c8c8b591f9d3b",
+    "frozen/drawerclose_ddpg/runtime_flags.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/__init__.py": "45f7b6fa7df24becccb4518e501631b4ab035e54731d847374d229cf02c73aae",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/agent.py": "45fbfa729a1063996c9b605de129a85998eda633d543aed07d83d8571160e72e",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/config.py": "8ed79c1dfa269e7bffeab67b445ea3b4ff7c3e6c6761ae4109d95e3d7eda71e6",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/envs.py": "72c2dff8dc16c330b1d82f310ebb5a50b69ac7c3446292e5d48c8dfa988057e8",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/envs_maniskill.py": "7bd59df5269f2c75d470430ff02a0737a2cceb63ad902ddf6fab9230f30c8390",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/io_utils.py": "066ad2ebf749be17a86cc30c89f04c8e59bfe378b7a620f50070e59ff02cc05e",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/networks.py": "cc4fc92714008c5208abf8a60531f79ac0d359e1db129842943624bde0a024c3",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/numba_support_scan_drawer_open.py": "b46bbbce00e47a1eb6f26b40d575ffbeabcde879a8608c81e848c3bce30fbb36",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/numba_support_scan_fpp.py": "f1118b572946dc6b9ebe662353e4134e5ca47db413c70201ad569803dbd56ec9",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/replay.py": "ab57b65983f988abd5fda3709fda08ba61960b4e4c9bd35b27429bda7d8b0363",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_drawer_close.py": "453c85555181e58dfa1ecd28af8bd1a886d9e969fa524c620844b07f8c17c296",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_drawer_open.py": "f06339262d30a7d1f51880195057374a656c3e7dbedcde72be20de6a47972a6a",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_fetch_pick_and_place.py": "7581cc5cde139355617a426d2b10f3e51c72ffe67953bfed1be10a8aaebf9318",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_fetch_push.py": "63359e03725fccfca5e916183ccef93b28d5622f965a073c23a532400da9192e",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_fetch_slide.py": "9929f00b7389f477e24edc1f55560dd7ce0e641474222a95dc7e3233c022550d",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_pick_cube.py": "f7ac878d5d8fc54598d9999fb0a2ec7f0a34bab7af435384bff74becbfb5ae23",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_push_t.py": "cb867e0e289f4a4dcc90183c2beff730cb6c78f0f5c1138d8cf096b1456875c2",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/task_unitree_apple.py": "b9bf6d6381a526830f474d7af214061f7439f5b77c6b48e1d3196fa228ffdcb8",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/trainer.py": "1639baae63c8937dc890125e3d4a51dad186bb84bcb9e27829c80a33f761996c",
+    "frozen/drawerclose_ddpg/upstream/metacog_lite_v0/weights.py": "e061a2fbaa5328975a4990ed59f1841df991a326422c0937605c6a3e626153b0",
+    "prepare.py": "d2115c724962e93478147fd10fa7f5e96e22b33edff650076232479f7891d4e2",
+    "protocol.py": "5e52bf0256783121c2ceeb02f4d0bf186c98561ea29d5068b1930d2059971e92",
+    "run_matrix.py": "40e9ce5dabad737efb1107186ed3677f526a0b26b9d32919eb1655efc906cb38",
+    "test_contract.py": "84db2974057157474a73eb07c159ab8fee78487f33b20ba4d15e450dfa2584bd",
+    "worker.py": "cc3420a74743e574b30bfa746b8f902f5602b16d7d3e266f29107b46d05a1973"
+  },
+  "source_redactions": {
+    "frozen/drawerclose_ddpg/reference_config.json": {
+      "original_sha256": "2e100ac7fbb51e4d34c3485c90790b66018b7d8109b51239ca12fa285651d882",
+      "omitted_key": "output_root"
+    }
+  },
+  "upstream_snapshot": {
+    "experiment": "2026-11-14_drawerclose_ddpg_main_seed_extension",
+    "package": "sources/saber/code/src/metacog_lite_v0/",
+    "prior_manifest_sha256": "f6a8cac952cdb8d1c49b49f6de52ebc9137b4f026ea580e4a483c53847f0bf72",
+    "reference": "outputs/production/saber/seed_06"
+  },
+  "completed_runs": 30,
+  "historical_runs_reused": 0,
+  "reports": [
+    {
+      "published_path": "results/report.json",
+      "published_sha256": "4b29e9623654ef7e0b1edac8df07fb1804edc87c0dbe86bf43a00ae7653e7391",
+      "original_path": "outputs/drawerclose_ddpg/report.json",
+      "original_sha256": "4b29e9623654ef7e0b1edac8df07fb1804edc87c0dbe86bf43a00ae7653e7391"
+    },
+    {
+      "published_path": "results/seed_metrics.csv",
+      "published_sha256": "1926d4fd15b4a0e75b3db749ffdc231ceba5d08ee59f2db6b7f21e3b49260a8a",
+      "original_path": "outputs/drawerclose_ddpg/seed_metrics.csv",
+      "original_sha256": "1926d4fd15b4a0e75b3db749ffdc231ceba5d08ee59f2db6b7f21e3b49260a8a"
+    },
+    {
+      "published_path": "results/evaluation_curves.csv",
+      "published_sha256": "8b0e586f9a3060b01a119e5eb83b8a24b41c51f58b2a2258c96fbeacf67e348d",
+      "derivation": "Every scheduled environment-success evaluation from production metrics.csv."
+    },
+    {
+      "published_path": "results/run_records.json",
+      "published_sha256": "b5c36fb4a49aeda3ae899e15f6e5948846b82232ee2e4d0f2b6424034764e9ee",
+      "derivation": "Effective configs without output_root, completion metadata and budget/runtime fields."
+    },
+    {
+      "published_path": "results/environment.json",
+      "published_sha256": "b48800dbb853183ba2b17b425ab89457b65c1c807f157f6cf8c9d3d11c02706e",
+      "derivation": "Common environment verified against the smoke gate and all 30 production runs; hostname omitted."
+    },
+    {
+      "published_path": "results/env_snapshot.json",
+      "published_sha256": "d47e8a5d59df247d0df7e79968404a2a14a4843edb5eaa0b925b44df781f9bc6",
+      "original_path": "outputs/drawerclose_ddpg/production/support/seed_01/run/env_snapshot.json",
+      "original_sha256": "d47e8a5d59df247d0df7e79968404a2a14a4843edb5eaa0b925b44df781f9bc6",
+      "derivation": "Seed 1 example; all runs match the reference with their corresponding seeds."
+    },
+    {
+      "published_path": "results/matrix_source_manifest.json",
+      "published_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "original_path": "source_manifest.json",
+      "original_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925"
+    }
+  ],
+  "omitted": [
+    "raw training and allocation traces",
+    "checkpoints and replay buffers",
+    "other matrix cells and validation attempts",
+    "caches and local paths"
+  ]
+}
