@@ -1,0 +1,106 @@
+{
+  "steps": 30000,
+  "device": "cuda",
+  "ok": true,
+  "positive_rate_decreases_with_k": true,
+  "default_run_reproduces_n20_and_variants_do_not": true,
+  "arms": {
+    "base": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_base_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          1
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20_saber_s11": true,
+      "logged_rows_compared": 603,
+      "support_positive_rate_mean": 0.25257828031809143,
+      "scanned_candidates_mean": 343.8041438866799,
+      "scanned_candidates_max": 439.09765625,
+      "scan_limit": 512,
+      "scanned_within_limit": true,
+      "audit_rows": 503,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    },
+    "k3": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "action_bins_per_dim": [
+          5,
+          3
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_k3_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          1
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20_saber_s11": false,
+      "logged_rows_compared": 603,
+      "support_positive_rate_mean": 0.41750279572564614,
+      "scanned_candidates_mean": 299.0399944085487,
+      "scanned_candidates_max": 424.09375,
+      "scan_limit": 512,
+      "scanned_within_limit": true,
+      "audit_rows": 503,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    },
+    "k7": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "action_bins_per_dim": [
+          5,
+          7
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_k7_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          1
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20_saber_s11": false,
+      "logged_rows_compared": 603,
+      "support_positive_rate_mean": 0.08451633946322068,
+      "scanned_candidates_mean": 392.3691212102386,
+      "scanned_candidates_max": 463.71484375,
+      "scan_limit": 512,
+      "scanned_within_limit": true,
+      "audit_rows": 503,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    }
+  },
+  "code_sha256": "c4dd3bbb7ca413195cc4b5975b1f94afeae8c875baf7f687668d55b2f4c2af8c",
+  "checked": "2026-12-14T05:50:07"
+}
