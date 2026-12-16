@@ -14,13 +14,14 @@ They are not live dashboards. See [index.json](experiments/index.json) for the e
 | [SABER / Random / TD-error Top-k](experiments/drawerclose_ddpg_saber_vs_random_vs_td_topk/) | DrawerClose DDPG; 3 x 10 seeds x 2M | Completed, 30 fresh runs |
 | [SABER / Random / TD-error Top-k](experiments/fpp_ddpg_saber_vs_random_vs_td_topk/) | FetchPickAndPlace DDPG; 3 x 10 seeds x 1M | Completed, 30 fresh runs |
 | [SABER / Random / TD-error Top-k](experiments/fpp_td3_saber_vs_random_vs_td_topk/) | FetchPickAndPlace TD3; 3 x 10 seeds x 1M | Completed, 30 fresh runs |
+| [SABER / Random / TD-error Top-k](experiments/fpp_sac_saber_vs_random_vs_td_topk/) | FetchPickAndPlace SAC; 3 x 10 seeds x 1M | Completed, 30 fresh runs |
 | [SABER / PAL](experiments/draweropen_ddpg_saber_vs_pal/) | DrawerOpen DDPG; 10 new PAL seeds x 2M | Completed; reuses 10 SABER references |
 | [Offline retrieval and failure diagnostics](experiments/draweropen_ddpg_retrieval_and_failure_diagnostics/) | DrawerOpen DDPG; 10 checkpoints and 30 training logs | Completed; no new training |
 | [SABER Tail / Random-512 retrieval](experiments/draweropen_ddpg_saber_tail_vs_random512/) | DrawerOpen DDPG; 10 new Random-512 runs | Completed; reuses 10 Tail references; includes final retrieval audits |
 | [HER / SABER](experiments/draweropen_drawerclose_sac_her_vs_saber/) | DrawerOpen/DrawerClose SAC; 2 methods x 5 seeds x 2M per task | Completed, 20 unique runs |
 | [HGR / PER](experiments/draweropen_drawerclose_sac_hgr_per/) | DrawerOpen/DrawerClose SAC; 2 methods x 5 seeds x 2M per task | Completed, 20 new runs; 20 HER/SABER references reused |
 
-These nine executed experiment/analysis families are indexed here: eight training
+These ten executed experiment/analysis families are indexed here: nine training
 comparisons and one completed offline analysis. Unexecuted preparation versions,
 the superseded diagnostic pilot, and a duplicate SAC source directory are excluded.
 Folder names identify the benchmark, backbone and comparison or diagnostic.
@@ -41,7 +42,7 @@ Completed SAC compact results are organized by task alongside the repository's
 other task/backbone folders: [DrawerOpen SAC](../metaworld_Drawer_Open_SAC/) and
 [DrawerClose SAC](../metaworld_Drawer_Close_SAC/). Together they contain 40 unique
 2M-step runs, not 60: the HGR/PER analysis reuses the same HER/SABER reference runs.
-The nine indexed families total 180 completed new training runs. This count
+The ten indexed families total 210 completed new training runs. This count
 does not include task-specific seed-extension artifacts listed separately below.
 
 The later [DrawerOpen DDPG main-paper seed-extension artifact](../metaworld_Drawer_Open_DDPG/paper_artifacts/drawer_open_ddpg_main_seed_extension_2m/README.md)
@@ -167,6 +168,8 @@ Its partial source snapshot covers only the published FPP-DDPG cohort, not
 the remaining matrix cells, and cannot launch the full queue.
 The DrawerClose-DDPG assignment artifact retains 6,000 evaluation points and
 has its own [results verifier](experiments/drawerclose_ddpg_saber_vs_random_vs_td_topk/verify_results.py).
+The FPP-SAC assignment artifact retains 3,000 evaluation points and has its
+own [results verifier](experiments/fpp_sac_saber_vs_random_vs_td_topk/verify_results.py).
 
 ## Verify or Prepare the Code
 
@@ -211,7 +214,7 @@ not edited during verification.
 
 ## Interpretation and Open Work
 
-- The assignment comparisons cover DrawerOpen DDPG, DrawerClose DDPG, FPP DDPG and FPP TD3, not every task/backbone. Higher sample means with CIs crossing zero do not establish superiority or equivalence.
+- The published assignment comparisons cover DrawerOpen DDPG, DrawerClose DDPG and all three FPP backbones (DDPG, TD3 and SAC). Higher sample means with CIs crossing zero do not establish superiority or equivalence.
 - Assignment Random chooses high-weight minibatch positions; Random-512 retrieval chooses replay candidates. These are different interventions.
 - Failure/saturation associations and final-checkpoint search agreement are descriptive, not causal proof.
 - The SAC observation retains original-goal coordinates while HER relabels a separate goal input. The inherited representation is shared across compared SAC methods; its causal effect is unresolved. Executed code is not silently corrected in this archive.

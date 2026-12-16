@@ -1,0 +1,112 @@
+{
+  "snapshot_utc": "2026-12-16T06:56:25.916420+00:00",
+  "finished_utc": "2026-12-15T13:49:21.483955+00:00",
+  "original_directory": "experiments_post_review/2026-12-07_support_assignment_matrix_fpp1m_drawer2m",
+  "source_policy": "Shared execution files and FPP SAC slice of the frozen matrix, not a standalone training queue.",
+  "source_manifest_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+  "source_files_sha256": {
+    "README.md": "e7f8538aa230ce6a42f28bfa8a8ad3d84390bf56a2c5921f804bc9411e0d4955",
+    "analysis.py": "f7a817716c44874d0e099944967fee04933f52709be3e2f5e38ae970ea321328",
+    "assignment.py": "36c02d078f8df7bafe178a2f9d9383639685ac7b129c7c926eda6cbe94ab96ea",
+    "frozen/fpp_sac/live/metacog_lite_v0/__init__.py": "45f7b6fa7df24becccb4518e501631b4ab035e54731d847374d229cf02c73aae",
+    "frozen/fpp_sac/live/metacog_lite_v0/agent.py": "0006df00cc8fc95b0958de8085f61ea8e464ee866179dcdd01168fc10a950e22",
+    "frozen/fpp_sac/live/metacog_lite_v0/config.py": "13e6de73c756c980e483f744d7ca5e9648dfaec0bebf617795a63b0e849aea20",
+    "frozen/fpp_sac/live/metacog_lite_v0/envs.py": "2a12222b061712075a39d095cb0d7922728ca617a056c036fc21aaa9e70d37cb",
+    "frozen/fpp_sac/live/metacog_lite_v0/envs_maniskill.py": "7bd59df5269f2c75d470430ff02a0737a2cceb63ad902ddf6fab9230f30c8390",
+    "frozen/fpp_sac/live/metacog_lite_v0/io_utils.py": "84960bcf0643e100f11a265463229c3ae5639bf514be65bb4cf476c9be25d242",
+    "frozen/fpp_sac/live/metacog_lite_v0/networks.py": "cc4fc92714008c5208abf8a60531f79ac0d359e1db129842943624bde0a024c3",
+    "frozen/fpp_sac/live/metacog_lite_v0/numba_support_scan_fpp.py": "f1118b572946dc6b9ebe662353e4134e5ca47db413c70201ad569803dbd56ec9",
+    "frozen/fpp_sac/live/metacog_lite_v0/replay.py": "ab57b65983f988abd5fda3709fda08ba61960b4e4c9bd35b27429bda7d8b0363",
+    "frozen/fpp_sac/live/metacog_lite_v0/task_fetch_pick_and_place.py": "7581cc5cde139355617a426d2b10f3e51c72ffe67953bfed1be10a8aaebf9318",
+    "frozen/fpp_sac/live/metacog_lite_v0/task_fetch_push.py": "63359e03725fccfca5e916183ccef93b28d5622f965a073c23a532400da9192e",
+    "frozen/fpp_sac/live/metacog_lite_v0/task_fetch_slide.py": "9929f00b7389f477e24edc1f55560dd7ce0e641474222a95dc7e3233c022550d",
+    "frozen/fpp_sac/live/metacog_lite_v0/task_pick_cube.py": "f7ac878d5d8fc54598d9999fb0a2ec7f0a34bab7af435384bff74becbfb5ae23",
+    "frozen/fpp_sac/live/metacog_lite_v0/task_push_t.py": "cb867e0e289f4a4dcc90183c2beff730cb6c78f0f5c1138d8cf096b1456875c2",
+    "frozen/fpp_sac/live/metacog_lite_v0/task_unitree_apple.py": "b9bf6d6381a526830f474d7af214061f7439f5b77c6b48e1d3196fa228ffdcb8",
+    "frozen/fpp_sac/live/metacog_lite_v0/trainer.py": "fc7462b808f2fe78d130b0668c8ea16d7f15249afa5e32459acec5c64bba8999",
+    "frozen/fpp_sac/live/metacog_lite_v0/weights.py": "823bede077e45aa8596275560414dd4be95371a05b35db3240dcf86d72082223",
+    "frozen/fpp_sac/origin.json": "050b241cb05da1f48f8cd05ce4433a0283b812650ca404b4d1b2477368c3ef8d",
+    "frozen/fpp_sac/reference_config.json": "2402d668fe0c49bf83e6e737b99f8a8e241029e7e7f731f501b13f8fb2e50504",
+    "frozen/fpp_sac/reference_env_snapshot.json": "4b4e12939e8ee0b53d45f4eb5947ff98dc70279d9e4b19919d2a34f8e5884a89",
+    "frozen/fpp_sac/runtime_flags.json": "4f04b0f786d926af5a93eda47865acf3d396728ee7af56cb01d942accfbc7d08",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/__init__.py": "45f7b6fa7df24becccb4518e501631b4ab035e54731d847374d229cf02c73aae",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/agent.py": "d65bcc588f92e1f73202390c5c6b2b5860fb1f77ba5fcfe7acf68b8bbc54769e",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/config.py": "13e6de73c756c980e483f744d7ca5e9648dfaec0bebf617795a63b0e849aea20",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/envs.py": "2a12222b061712075a39d095cb0d7922728ca617a056c036fc21aaa9e70d37cb",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/envs_maniskill.py": "7bd59df5269f2c75d470430ff02a0737a2cceb63ad902ddf6fab9230f30c8390",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/io_utils.py": "84960bcf0643e100f11a265463229c3ae5639bf514be65bb4cf476c9be25d242",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/networks.py": "cc4fc92714008c5208abf8a60531f79ac0d359e1db129842943624bde0a024c3",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/numba_support_scan_fpp.py": "f1118b572946dc6b9ebe662353e4134e5ca47db413c70201ad569803dbd56ec9",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/replay.py": "ab57b65983f988abd5fda3709fda08ba61960b4e4c9bd35b27429bda7d8b0363",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/task_fetch_pick_and_place.py": "7581cc5cde139355617a426d2b10f3e51c72ffe67953bfed1be10a8aaebf9318",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/task_fetch_push.py": "63359e03725fccfca5e916183ccef93b28d5622f965a073c23a532400da9192e",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/task_fetch_slide.py": "9929f00b7389f477e24edc1f55560dd7ce0e641474222a95dc7e3233c022550d",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/task_pick_cube.py": "f7ac878d5d8fc54598d9999fb0a2ec7f0a34bab7af435384bff74becbfb5ae23",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/task_push_t.py": "cb867e0e289f4a4dcc90183c2beff730cb6c78f0f5c1138d8cf096b1456875c2",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/task_unitree_apple.py": "b9bf6d6381a526830f474d7af214061f7439f5b77c6b48e1d3196fa228ffdcb8",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/trainer.py": "6a4bc953a91d93a8f91b1a30e21d687c557d80f6bc6e494646d71e4813c9d69e",
+    "frozen/fpp_sac/upstream/metacog_lite_v0/weights.py": "823bede077e45aa8596275560414dd4be95371a05b35db3240dcf86d72082223",
+    "prepare.py": "d2115c724962e93478147fd10fa7f5e96e22b33edff650076232479f7891d4e2",
+    "protocol.py": "5e52bf0256783121c2ceeb02f4d0bf186c98561ea29d5068b1930d2059971e92",
+    "run_matrix.py": "40e9ce5dabad737efb1107186ed3677f526a0b26b9d32919eb1655efc906cb38",
+    "test_contract.py": "84db2974057157474a73eb07c159ab8fee78487f33b20ba4d15e450dfa2584bd",
+    "worker.py": "cc3420a74743e574b30bfa746b8f902f5602b16d7d3e266f29107b46d05a1973"
+  },
+  "source_redactions": {
+    "frozen/fpp_sac/reference_config.json": {
+      "original_sha256": "a1dfa1bd015cc45e7da140169ff8efd1bec40ca25af8aa8e6a5e6babb86e5a2c",
+      "omitted_key": "output_root"
+    }
+  },
+  "upstream_commit": "3931fa85ee5b362d48e6f1f457bec41217dfe9e3",
+  "completed_runs": 30,
+  "historical_runs_reused": 0,
+  "reports": [
+    {
+      "published_path": "results/report.json",
+      "published_sha256": "e39a7f80815b6b8cb9cc58dfe161a2c5277c7d3efabd00877843c745c2da911a",
+      "original_path": "outputs/fpp_sac/report.json",
+      "original_sha256": "e39a7f80815b6b8cb9cc58dfe161a2c5277c7d3efabd00877843c745c2da911a"
+    },
+    {
+      "published_path": "results/seed_metrics.csv",
+      "published_sha256": "1016cda432056201747c7c656257e9c474c83b4781bdf89940ef790c75e37aab",
+      "original_path": "outputs/fpp_sac/seed_metrics.csv",
+      "original_sha256": "1016cda432056201747c7c656257e9c474c83b4781bdf89940ef790c75e37aab"
+    },
+    {
+      "published_path": "results/evaluation_curves.csv",
+      "published_sha256": "70d94158ac58bd9f3e6feafe6010512f9957418923a912030177c4aa2bae1c59",
+      "derivation": "Every scheduled environment-success evaluation from production metrics.csv."
+    },
+    {
+      "published_path": "results/run_records.json",
+      "published_sha256": "7713bf027bf1bb38e17cb1201363d782eec52f373ec0bb7d408931b22036a23a",
+      "derivation": "Effective configs without output_root, completion metadata and budget/runtime fields."
+    },
+    {
+      "published_path": "results/environment.json",
+      "published_sha256": "b48800dbb853183ba2b17b425ab89457b65c1c807f157f6cf8c9d3d11c02706e",
+      "derivation": "Common environment verified against the smoke gate and all 30 production runs; hostname omitted."
+    },
+    {
+      "published_path": "results/env_snapshot.json",
+      "published_sha256": "4b4e12939e8ee0b53d45f4eb5947ff98dc70279d9e4b19919d2a34f8e5884a89",
+      "original_path": "outputs/fpp_sac/production/support/seed_01/run/env_snapshot.json",
+      "original_sha256": "4b4e12939e8ee0b53d45f4eb5947ff98dc70279d9e4b19919d2a34f8e5884a89",
+      "derivation": "Seed 1 example; all runs match the reference with their corresponding seeds."
+    },
+    {
+      "published_path": "results/matrix_source_manifest.json",
+      "published_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925",
+      "original_path": "source_manifest.json",
+      "original_sha256": "2db43a01db71d3451cb1d9e4d0daece38c1f118df5552e926c595248ffe11925"
+    }
+  ],
+  "omitted": [
+    "raw training and allocation traces",
+    "checkpoints and replay buffers",
+    "other matrix cells and validation attempts",
+    "caches and local paths"
+  ]
+}
