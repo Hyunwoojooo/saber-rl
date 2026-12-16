@@ -92,6 +92,8 @@ seed 11, 12,000 step, cpu로 두 arm을 짧게 돌렸다(`outputs/precheck/`, �
 - **2026-12-07 05:45 UTC.** PER·HGR 실행기를 시작했다(`launch_metadata_per_hgr.json`). 이 시점의 `PROTOCOL_ko.md`, `analyze.py`, `launch.py`의 SHA256이 거기에 적혀 있다.
 - **2026-12-07 05:51 UTC, PAL arm 추가(9절).** `launch.py`에 PAL arm과 `verify-pal` 명령을 넣었고, `analyze.py`에 PAL의 실행 폴더 경로와 설정 확인 한 줄을 넣었다. 통계 코드와 판정 규칙은 바꾸지 않았다. 이때 PER·HGR 실행은 1만 step 안팎이었고 평가 결과는 하나도 보지 않았다. 이미 돌고 있는 PER·HGR 실행기는 시작할 때 읽은 코드로 계속 돈다.
 
+- **2026-12-09, 분석 실행.** PAL은 02:49 UTC에, PER·HGR은 12:49 UTC에 끝났다(60개, 실패 0). HGR 20개는 그보다 먼저 끝나 있어서 PAL과 함께 02:55 UTC에 arm별로 분석했고(`--arms pal`, `--arms hgr`), PER는 끝난 뒤에 분석했다(`--arms per`). 그때 PER는 20개 중 2개만 끝나 있었고 PER의 평가 값은 보지 않았다. 마지막에 `--arms per hgr pal`로 한 파일에 모았다. arm별 결과와 값이 같은 것을 확인하고 arm별 파일은 지웠다. 결과는 [`paper_artifacts/fpp_td3_baselines_n20_20261207/README_ko.md`](../../paper_artifacts/fpp_td3_baselines_n20_20261207/README_ko.md)에 있다.
+
 ## 9. PAL arm 추가 (2026-12-07, PAL 실행 시작 전에 고정)
 
 **방법.** PAL(Prioritized Approximation Loss)은 sampling을 바꾸지 않고 critic loss의 모양을 바꿔 PER와 같은 기댓값의 기울기를 내도록 만든 방법이다(Fujimoto et al., 2020). 원저자의 TD3 구현(`sources/pal/third_party/lap_pal/PAL_TD3.py`, MIT)을 그대로 따른다.
