@@ -1,0 +1,134 @@
+{
+  "steps": 30000,
+  "device": "cuda",
+  "ok": false,
+  "scanned_candidates_increase_with_n_scan": true,
+  "arms": {
+    "base": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_base_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          100
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "scanned_candidates_mean": 343.8041438866799,
+      "scanned_candidates_max": 439.09765625,
+      "scan_limit": 512,
+      "scanned_within_limit": true,
+      "coarse_candidates_mean": 1055.5339292370775,
+      "support_positive_rate_mean": 0.25257828031809143,
+      "audit_rows": 0,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    },
+    "ls1024": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "local_search_max": [
+          512,
+          1024
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_ls1024_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          100
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "scanned_candidates_mean": 516.4304640904572,
+      "scanned_candidates_max": 790.69140625,
+      "scan_limit": 1024,
+      "scanned_within_limit": true,
+      "coarse_candidates_mean": 1264.7397412400596,
+      "support_positive_rate_mean": 0.2711853876739563,
+      "audit_rows": 0,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    },
+    "ls256": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "local_search_max": [
+          512,
+          256
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_ls256_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          100
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "scanned_candidates_mean": 214.5901000248509,
+      "scanned_candidates_max": 239.15234375,
+      "scan_limit": 256,
+      "scanned_within_limit": true,
+      "coarse_candidates_mean": 1022.1088779821074,
+      "support_positive_rate_mean": 0.11829025844930417,
+      "audit_rows": 0,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    },
+    "ls128": {
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "local_search_max": [
+          512,
+          128
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_ls128_s11_30000"
+        ],
+        "support_diagnostic_audit_interval": [
+          0,
+          100
+        ],
+        "total_steps": [
+          1000000,
+          30000
+        ]
+      },
+      "exploration_matches_n20_saber_s11": true,
+      "exploration_episodes": 200,
+      "scanned_candidates_mean": 113.00111829025845,
+      "scanned_candidates_max": 122.0703125,
+      "scan_limit": 128,
+      "scanned_within_limit": true,
+      "coarse_candidates_mean": 1033.7021154324057,
+      "support_positive_rate_mean": 0.12625031063618292,
+      "audit_rows": 0,
+      "audit_psi_mismatch_max": 0.0,
+      "numba_fallback_max": 0.0
+    }
+  },
+  "code_sha256": "c4dd3bbb7ca413195cc4b5975b1f94afeae8c875baf7f687668d55b2f4c2af8c",
+  "checked": "2026-12-10T07:01:51"
+}
