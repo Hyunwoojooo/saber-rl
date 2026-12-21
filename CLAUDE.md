@@ -31,7 +31,7 @@ ICML 2027 마감(AoE): 초록 2027-01-14, 본문 2027-01-22.
 - 보충 자료는 `paper/technical_supplement.tex`와 `paper/tables/*.tex`가 원본이고, `paper/technical_supplement.pdf`와 수치가 일치한다.
 - PDF와 표 원본이 함께 결과 파일과 다른 곳이 하나 있다. DrawerClose–DDPG의 SABER−HER AUC 구간 상한이 `paper/tables/primary_posther_comparisons_table.tex:49`와 PDF에는 0.143, `paper/supplementary_artifacts/primary_seed_results/paired_statistics.csv`에는 0.144422다. seed가 다섯 개라 bootstrap 평균이 가질 수 있는 값이 띄엄띄엄하고, 0.143191과 0.144422가 97.5% 지점의 이웃한 두 값이다(난수가 다른 실행의 값으로 추정). 판정(0을 포함하지 않음)은 같다.
 - ICML 영어 원고(`.tex`)는 아직 없다. 만들면 위치를 이 절에 적고, `.claude/skills/paper-numbers/config.json`의 `tex` 목록에 추가한다.
-- 한국어 흐름본이 `ICML2027/paper_draft/icml2027_draft_ko.md`에 있다(2026-12-07). 구성과 흐름을 정하려는 문서이고 제출 원고가 아니다. `python3 ICML2027/paper_draft/build.py`로 같은 폴더에 HTML과 PDF를 만든다(Chrome 필요). 본문은 AAAI 제출본의 결과(seed 1–5)와 배정 비교(SABER / Context-Eligible Random / TD-error Top-k, seed 1–10)만 쓴다. 결정이 필요한 곳은 문서 끝의 "저자 메모"에 있다.
+- 한국어 흐름본이 `ICML2027/paper_draft/`에 판별로 있다. 최신은 v3 `icml2027_draft_ko_v3_20261221.md`(2026-12-21)이고, `icml2027_draft_ko.md`는 v2(2026-12-15)다. 판 목록은 그 폴더의 `README.md`에 있다. 판을 새로 만들 때는 앞의 판 파일을 고치지 않고 새 파일을 더한다. 구성과 흐름을 정하려는 문서이고 제출 원고가 아니다. `python3 ICML2027/paper_draft/build.py [파일.md]`로 같은 폴더에 HTML과 PDF를 만든다(Chrome 필요). 본문은 AAAI 제출본의 결과(seed 1–5)와 배정 비교(SABER / Context-Eligible Random / TD-error Top-k)만 쓴다. 배정 비교는 v2에서 두 조건의 seed 1–10, v3에서 다섯 조건의 seed 1–5다(실험은 seed 1–10으로 돌았다). 결정이 필요한 곳은 문서 끝의 "저자 메모"에 있다.
 - LaTeX가 설치돼 있지 않을 수 있다(`command -v latexmk pdflatex tectonic`으로 확인). 없으면 컴파일 확인을 하지 못했다고 밝힌다. 컴파일하지 않은 원고를 "빌드된다"고 말하지 않는다.
 
 AAAI 원고를 ICML 초안의 출발점으로 삼을 때는 위의 낡은 수치부터 맞춘다.

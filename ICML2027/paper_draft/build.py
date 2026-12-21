@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render icml2027_draft_ko.md to a self-contained HTML file and, if Chrome is installed, to PDF.
+"""Render a Korean draft (.md) to a self-contained HTML file and, if Chrome is installed, to PDF.
 
-Usage: python3 ICML2027/paper_draft/build.py
+Usage: python3 ICML2027/paper_draft/build.py [draft.md]
+Without an argument it builds icml2027_draft_ko.md (v2). Versions are listed in README.md.
 Needs the `markdown` Python package; the PDF step needs google-chrome (or chromium).
 """
 import re
@@ -49,6 +50,10 @@ pre code { background: none; padding: 0; font-size: 1em; }
 .note p { text-align: left; }
 .new { background: #b4472f; color: #fff; font-size: .68rem; font-weight: 600; padding: .1rem .42rem;
        border-radius: 3px; vertical-align: middle; letter-spacing: .02em; }
+.rev { background: #1f6f8b; color: #fff; font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif; font-size: .68rem;
+       font-weight: 600; padding: .1rem .42rem; border-radius: 3px; vertical-align: middle; letter-spacing: .02em; }
+.revlog { background: #eef6f8; border-left: 4px solid #1f6f8b; padding: .55rem .95rem; margin: 1rem 0 1.3rem; font-size: .9rem; }
+.revlog p { text-align: left; }
 hr { border: 0; border-top: 1px solid #dddddd; margin: 1.8rem 0; }
 p:has(+ table), p:has(+ .eq) { break-after: avoid; }
 table.algo { font-size: .9rem; }
@@ -67,7 +72,8 @@ figcaption { font-size: .88rem; line-height: 1.6; margin-top: .55rem; text-align
 
 
 def main() -> int:
-    text = SRC.read_text(encoding="utf-8")
+    src = (HERE / sys.argv[1]).resolve() if len(sys.argv) > 1 else SRC
+    text = src.read_text(encoding="utf-8")
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "md_in_html", "sane_lists"])
     title = text.splitlines()[0].lstrip("# ").strip()
     # keep intervals and mean ± SD on one line; "Top-k" must not break at the hyphen
@@ -79,7 +85,7 @@ def main() -> int:
     html = (f"<!DOCTYPE html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\">"
             f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"<title>{title}</title><style>{CSS}</style></head><body>\n{body}\n</body></html>\n")
-    out_html = SRC.with_suffix(".html")
+    out_html = src.with_suffix(".html")
     out_html.write_text(html, encoding="utf-8")
     print("wrote", out_html)
     chrome = next((c for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
@@ -87,7 +93,7 @@ def main() -> int:
     if not chrome:
         print("no Chrome/Chromium found: PDF step skipped", file=sys.stderr)
         return 0
-    out_pdf = SRC.with_suffix(".pdf")
+    out_pdf = src.with_suffix(".pdf")
     cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
            f"--print-to-pdf={out_pdf}", out_html.as_uri()]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
