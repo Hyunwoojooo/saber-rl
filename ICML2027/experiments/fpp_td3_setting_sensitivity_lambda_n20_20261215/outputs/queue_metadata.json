@@ -1,0 +1,10 @@
+{
+  "queued": "2026-12-15T05:45:12+00:00",
+  "git": "632f8d750bde5ec6a95b15370584bf8fa9f147b1",
+  "file_sha256": {
+    "PROTOCOL_ko.md": "55a1c3c1aa4d0955ecac60e20b5014e8d00688a96be11b230a00c9022f9a2389",
+    "analyze.py": "4795168a7dc4b6d78e3bdb14f5cec8864fb2b411b73181131b2ea3c8f8982c39",
+    "launch.py": "a56b1f2bfba24f4e06f0db5abfb40941c8ef3e4374e1231abcf4fb27bf6df9b3",
+    "queue_after_k.sh": "0791eaef97bad2797c690d218f329cfff45da33a370b4fce5fa491007f7ddefe"
+  }
+}

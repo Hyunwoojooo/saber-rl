@@ -1,0 +1,212 @@
+{
+  "axis": "lambda",
+  "arms": [
+    "lam05",
+    "lam2"
+  ],
+  "family": 2,
+  "half_gain": 0.0225,
+  "C1: lam05 - her | AUC 10k-1M": {
+    "n": 20,
+    "mean": 0.028068181818181825,
+    "ci_low": 0.006211805555555554,
+    "ci_high": 0.051881313131313146,
+    "positive": 13,
+    "negative": 7,
+    "sign_flip_p": 0.027280807495117188,
+    "lam05_mean": 0.3991414141414142,
+    "her_mean": 0.3710732323232323,
+    "read": "gain remains",
+    "ci_adjusted_low": 0.00332054924242424,
+    "ci_adjusted_high": 0.05560606060606062,
+    "ci_adjusted_level": 0.975
+  },
+  "C1: lam05 - her | final-quarter AUC": {
+    "n": 20,
+    "mean": 0.08615000000000002,
+    "ci_low": 0.03500000000000003,
+    "ci_high": 0.14185000000000003,
+    "positive": 13,
+    "negative": 7,
+    "sign_flip_p": 0.00489044189453125,
+    "lam05_mean": 0.6653,
+    "her_mean": 0.57915
+  },
+  "C1: lam05 - her | final success": {
+    "n": 20,
+    "mean": 0.16250000000000003,
+    "ci_low": 0.06000000000000002,
+    "ci_high": 0.27,
+    "positive": 13,
+    "negative": 4,
+    "sign_flip_p": 0.0083160400390625,
+    "lam05_mean": 0.7025,
+    "her_mean": 0.54
+  },
+  "C2: lam05 - saber | AUC 10k-1M": {
+    "n": 20,
+    "mean": -0.01702020202020202,
+    "ci_low": -0.04919191919191919,
+    "ci_high": 0.014911931818181753,
+    "positive": 8,
+    "negative": 12,
+    "sign_flip_p": 0.32146453857421875,
+    "lam05_mean": 0.3991414141414142,
+    "saber_mean": 0.4161616161616162,
+    "read": "inconclusive",
+    "ci_adjusted_low": -0.05387642045454545,
+    "ci_adjusted_high": 0.019419191919191912,
+    "ci_adjusted_level": 0.975
+  },
+  "C2: lam05 - saber | final-quarter AUC": {
+    "n": 20,
+    "mean": -0.050399999999999986,
+    "ci_low": -0.1396,
+    "ci_high": 0.0386,
+    "positive": 8,
+    "negative": 12,
+    "sign_flip_p": 0.29118919372558594,
+    "lam05_mean": 0.6653,
+    "saber_mean": 0.7157000000000001
+  },
+  "C2: lam05 - saber | final success": {
+    "n": 20,
+    "mean": -0.095,
+    "ci_low": -0.2525,
+    "ci_high": 0.07249999999999998,
+    "positive": 5,
+    "negative": 10,
+    "sign_flip_p": 0.2908935546875,
+    "lam05_mean": 0.7025,
+    "saber_mean": 0.7975000000000001
+  },
+  "C1: lam2 - her | AUC 10k-1M": {
+    "n": 20,
+    "mean": 0.024823232323232323,
+    "ci_low": 0.01247443181818182,
+    "ci_high": 0.03659090909090909,
+    "positive": 17,
+    "negative": 3,
+    "sign_flip_p": 0.001495361328125,
+    "lam2_mean": 0.39589646464646466,
+    "her_mean": 0.3710732323232323,
+    "read": "gain remains",
+    "ci_adjusted_low": 0.010580808080808083,
+    "ci_adjusted_high": 0.038118686868686864,
+    "ci_adjusted_level": 0.975
+  },
+  "C1: lam2 - her | final-quarter AUC": {
+    "n": 20,
+    "mean": 0.05920000000000003,
+    "ci_low": 0.023100000000000016,
+    "ci_high": 0.09580000000000002,
+    "positive": 13,
+    "negative": 6,
+    "sign_flip_p": 0.00605010986328125,
+    "lam2_mean": 0.63835,
+    "her_mean": 0.57915
+  },
+  "C1: lam2 - her | final success": {
+    "n": 20,
+    "mean": 0.1,
+    "ci_low": 0.00500000000000001,
+    "ci_high": 0.1875,
+    "positive": 12,
+    "negative": 3,
+    "sign_flip_p": 0.0557861328125,
+    "lam2_mean": 0.64,
+    "her_mean": 0.54
+  },
+  "C2: lam2 - saber | AUC 10k-1M": {
+    "n": 20,
+    "mean": -0.020265151515151517,
+    "ci_low": -0.05065656565656566,
+    "ci_high": 0.009608585858585863,
+    "positive": 9,
+    "negative": 11,
+    "sign_flip_p": 0.21478843688964844,
+    "lam2_mean": 0.39589646464646466,
+    "saber_mean": 0.4161616161616162,
+    "read": "inconclusive",
+    "ci_adjusted_low": -0.055366161616161626,
+    "ci_adjusted_high": 0.013573390151515305,
+    "ci_adjusted_level": 0.975
+  },
+  "C2: lam2 - saber | final-quarter AUC": {
+    "n": 20,
+    "mean": -0.07735,
+    "ci_low": -0.15825,
+    "ci_high": 0.0012000000000000012,
+    "positive": 9,
+    "negative": 11,
+    "sign_flip_p": 0.08063316345214844,
+    "lam2_mean": 0.63835,
+    "saber_mean": 0.7157000000000001
+  },
+  "C2: lam2 - saber | final success": {
+    "n": 20,
+    "mean": -0.15749999999999997,
+    "ci_low": -0.3075,
+    "ci_high": -0.0125,
+    "positive": 5,
+    "negative": 12,
+    "sign_flip_p": 0.06292724609375,
+    "lam2_mean": 0.64,
+    "saber_mean": 0.7975000000000001
+  },
+  "variant_verdict": {
+    "lam05": "gain kept",
+    "lam2": "gain kept"
+  },
+  "axis_statement": "gain kept over the tested range",
+  "diagnostics_mean_over_seeds": {
+    "her": {
+      "lambda": 0.0,
+      "auc": 0.3710732323232323,
+      "fq": 0.57915,
+      "final": 0.54,
+      "early_q": -9.37562764336263,
+      "ess": 1.0,
+      "hours": 7.362656188336551
+    },
+    "lam05": {
+      "lambda": 0.5,
+      "auc": 0.3991414141414142,
+      "fq": 0.6653,
+      "final": 0.7025,
+      "early_q": -8.960229614859538,
+      "ess": 0.9674417079107634,
+      "hours": 14.929516405925582,
+      "psi": 0.21774904296875,
+      "scanned": 429.69844927734374,
+      "truncated": 0.9447899609375,
+      "lookup_ms": 12.26987469489686
+    },
+    "saber": {
+      "lambda": 1.0,
+      "auc": 0.4161616161616162,
+      "fq": 0.7157000000000001,
+      "final": 0.7975000000000001,
+      "early_q": -8.781597114912874,
+      "ess": 0.9010033453158963,
+      "hours": 11.316054170633452,
+      "psi": 0.21110045898437502,
+      "scanned": 432.5556801269531,
+      "truncated": 0.9449110351562501,
+      "lookup_ms": 9.270258238730023
+    },
+    "lam2": {
+      "lambda": 2.0,
+      "auc": 0.39589646464646466,
+      "fq": 0.63835,
+      "final": 0.64,
+      "early_q": -8.682940530372836,
+      "ess": 0.7588403232078877,
+      "hours": 13.253013229692986,
+      "psi": 0.209961875,
+      "scanned": 432.8629475488281,
+      "truncated": 0.9447638964843751,
+      "lookup_ms": 11.50277014062507
+    }
+  }
+}
