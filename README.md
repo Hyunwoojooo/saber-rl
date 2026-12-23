@@ -13,7 +13,7 @@ actor updates, network architectures and the update budget.
 
 ## DrawerOpen Results
 
-Snapshot: **2026-11-14 UTC**. This is a results overview, not a live dashboard.
+Snapshot: **2026-12-23 UTC**. This is a results overview, not a live dashboard.
 It covers the current main-comparison cohorts and post-AAAI follow-ups; historical
 supplementary-only studies are linked below rather than pooled into this table.
 
@@ -61,6 +61,9 @@ in the linked reports.
 | Main extension / TD3 | SABER (Ours), critic-only | 1-10 | 0.4582 +/- 0.3235 | 0.695 | Reference | [Data][td3-extension] |
 | Main extension / TD3 | HGR | 1-10 | 0.2438 +/- 0.3171 | 0.390 | +0.2144 [-0.0976, +0.5015] | [Data][td3-extension] |
 | Main extension / TD3 | PER-full | 1-10 | 0.3950 +/- 0.3446 | 0.600 | +0.0632 [-0.1500, +0.3001] | [Data][td3-extension] |
+| Follow-up / TD3 | SABER (Ours), critic-only | 1-10 | 0.4641 +/- 0.3275 | 0.700 | Reference | [Assignment][td3-assignment] |
+| Follow-up / TD3 | Context-eligible random assignment | 1-10 | 0.1934 +/- 0.3236 | 0.300 | +0.2707 [+0.0563, +0.4923] | [Assignment][td3-assignment] |
+| Follow-up / TD3 | Context-eligible TD-error Top-k | 1-10 | 0.2406 +/- 0.3288 | 0.400 | +0.2235 [-0.0362, +0.4694] | [Assignment][td3-assignment] |
 | Offline diagnostics / DDPG | Tail / random / exhaustive retrieval; failure and saturation | 10 checkpoints; 30 training logs | Not a training comparison | N/A | Descriptive analysis only | [Report][offline] |
 
 ### Reading the Cohorts
@@ -112,6 +115,10 @@ in the linked reports.
   retained. The original submitted [five-seed metrics][td3-metrics] and
   [paired statistics][td3-ci] are unchanged. Retained source/preset parity does
   not establish byte-for-byte historical execution-environment identity.
+- **Follow-up / TD3:** all 30 assignment runs were trained from scratch.
+  Use this cohort's SABER reference (AUC 0.4641), not the main comparison's
+  0.4582. Only the Random contrast excludes zero, both before and after
+  adjustment for the two assignment contrasts.
 - **Scope:** these are cohort-specific results, not a cross-backbone ranking
   or a claim of universal superiority. Equal UTD is not equal wall-clock cost;
   runtime includes different instrumentation and concurrent workloads. See
@@ -158,4 +165,5 @@ preserved third-party notices are described in the [archive license section](ICM
 [td3-metrics]: paper/supplementary_artifacts/primary_seed_results/aggregate_metrics.csv
 [td3-ci]: paper/supplementary_artifacts/primary_seed_results/paired_statistics.csv
 [td3-extension]: metaworld_Drawer_Open_TD3/paper_artifacts/drawer_open_td3_main_seed_extension_2m/README.md
+[td3-assignment]: ICML_27/experiments/draweropen_td3_saber_vs_random_vs_td_topk/README.md
 [offline]: ICML_27/experiments/draweropen_ddpg_retrieval_and_failure_diagnostics/results/outputs/final/REPORT.md
