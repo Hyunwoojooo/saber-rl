@@ -1,0 +1,6 @@
+{
+  "experiment": "2026-11-19_drawerclose_td3_main_seed_extension",
+  "package": "sources/saber/code/src/metacog_lite_v0/",
+  "prior_manifest_sha256": "a8ddbbaa3976264c250082cba10b868689c040a6ce68294b78126217b13b35b4",
+  "reference": "outputs/production/saber/seed_06"
+}

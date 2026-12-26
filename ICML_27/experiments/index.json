@@ -1,6 +1,6 @@
 {
-  "snapshot_utc": "2026-12-23T02:35:53.912880+00:00",
-  "snapshot_kst": "2026-12-23T11:35:53.912880+09:00",
+  "snapshot_utc": "2026-12-26T05:53:55.704392+00:00",
+  "snapshot_kst": "2026-12-26T14:53:55.704392+09:00",
   "experiments": [
     {
       "directory": "draweropen_ddpg_saber_vs_random_vs_td_topk",
@@ -19,6 +19,13 @@
     {
       "directory": "drawerclose_ddpg_saber_vs_random_vs_td_topk",
       "title": "DrawerClose / DDPG: SABER vs Random vs TD-error Top-k",
+      "status": "completed",
+      "new_production_runs_planned": 30,
+      "source_file_count": 52
+    },
+    {
+      "directory": "drawerclose_td3_saber_vs_random_vs_td_topk",
+      "title": "DrawerClose / TD3: SABER vs Random vs TD-error Top-k",
       "status": "completed",
       "new_production_runs_planned": 30,
       "source_file_count": 52
@@ -81,8 +88,8 @@
     }
   ],
   "training_counts": {
-    "planned": 240,
-    "completed": 240,
+    "planned": 270,
+    "completed": 270,
     "running": 0,
     "pending": 0
   },
