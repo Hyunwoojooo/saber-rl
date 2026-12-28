@@ -1,0 +1,10 @@
+{
+  "queued": "2026-12-21T04:53:31+00:00",
+  "git": "797191956622c9518d85351b9735a3b31d61d472",
+  "file_sha256": {
+    "PROTOCOL_ko.md": "d13b27e09f8e835c8a50a1b291b319f380eecedf1f6a1a11cf9c76d2f9ea1595",
+    "analyze.py": "0fc6592287153c883901d5e37fb0947e5f0717f5b6dcc6160c8c9edc0c618b13",
+    "launch.py": "779953ba391b4006e1f9ccbd5be0f8e6ba42a9a395ed365d4178bc64163ca02f",
+    "queue_after_handoff.sh": "f592b16ad5a5fdcf76d4fecdcf425edaf2a24922e54951f33882cdc3c202bd29"
+  }
+}

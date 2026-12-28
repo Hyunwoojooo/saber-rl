@@ -1,0 +1,172 @@
+{
+  "steps": 12000,
+  "device": "cpu",
+  "ok": false,
+  "ok_without_device_dependent_checks": true,
+  "patched_her_source_unchanged": true,
+  "new_seed_commands_match_n20": {
+    "saber": true,
+    "her": true
+  },
+  "runs": {
+    "her_base": {
+      "compared_with": "n20 her seed 11",
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "device": [
+          "cuda",
+          "cpu"
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_her_baseline_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_her_baseline_ls512_s11_12000_ls512"
+        ],
+        "total_steps": [
+          1000000,
+          12000
+        ]
+      },
+      "exploration_matches_n20": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20": false,
+      "logged_rows_compared": 242,
+      "identical_as_expected": false,
+      "updates_per_step": 1,
+      "total_updates": 7001,
+      "update_count_as_expected": true,
+      "method": "td3_her",
+      "td3_target_mix_alpha": "<absent>"
+    },
+    "saber_base": {
+      "compared_with": "n20 saber seed 11",
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "device": [
+          "cuda",
+          "cpu"
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_saber_critic_only_v4_ls512_s11_12000_ls512"
+        ],
+        "total_steps": [
+          1000000,
+          12000
+        ]
+      },
+      "exploration_matches_n20": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20": false,
+      "logged_rows_compared": 242,
+      "identical_as_expected": false,
+      "updates_per_step": 1,
+      "total_updates": 7001,
+      "update_count_as_expected": true,
+      "method": "td3_saber_runtime_opt",
+      "td3_target_mix_alpha": "<absent>"
+    },
+    "a000": {
+      "compared_with": "n20 her seed 11",
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "device": [
+          "cuda",
+          "cpu"
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_her_baseline_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_her_a000_s11_12000"
+        ],
+        "td3_target_mix_alpha": [
+          "<absent>",
+          0.0
+        ],
+        "total_steps": [
+          1000000,
+          12000
+        ]
+      },
+      "exploration_matches_n20": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20": false,
+      "logged_rows_compared": 242,
+      "identical_as_expected": false,
+      "updates_per_step": 1,
+      "total_updates": 7001,
+      "update_count_as_expected": true,
+      "method": "td3_her",
+      "td3_target_mix_alpha": 0.0
+    },
+    "utd4": {
+      "compared_with": "n20 her seed 11",
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "device": [
+          "cuda",
+          "cpu"
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_her_baseline_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_her_utd4_s11_12000"
+        ],
+        "total_steps": [
+          1000000,
+          12000
+        ],
+        "updates_per_step": [
+          1,
+          4
+        ]
+      },
+      "exploration_matches_n20": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20": false,
+      "logged_rows_compared": 242,
+      "identical_as_expected": true,
+      "updates_per_step": 4,
+      "total_updates": 28004,
+      "update_count_as_expected": true,
+      "method": "td3_her",
+      "td3_target_mix_alpha": "<absent>"
+    },
+    "a005": {
+      "compared_with": "n20 her seed 11",
+      "config_differs_only_as_intended": true,
+      "config_diff": {
+        "device": [
+          "cuda",
+          "cpu"
+        ],
+        "run_name": [
+          "fetch_pick_and_place_td3_her_baseline_ls512_s11_1000000_ls512",
+          "fetch_pick_and_place_td3_her_a005_s11_12000"
+        ],
+        "td3_target_mix_alpha": [
+          "<absent>",
+          0.05
+        ],
+        "total_steps": [
+          1000000,
+          12000
+        ]
+      },
+      "exploration_matches_n20": true,
+      "exploration_episodes": 200,
+      "logged_values_identical_to_n20": false,
+      "logged_rows_compared": 242,
+      "identical_as_expected": true,
+      "updates_per_step": 1,
+      "total_updates": 7001,
+      "update_count_as_expected": true,
+      "method": "td3_her",
+      "td3_target_mix_alpha": 0.05
+    }
+  },
+  "code_sha256": {
+    "frozen_her": "c0b3f45dc7a37b7b689ace1f1a941602d64619fed3af2650d67e867518209c8a",
+    "frozen_saber": "c4dd3bbb7ca413195cc4b5975b1f94afeae8c875baf7f687668d55b2f4c2af8c",
+    "patched_her": "2828da31951e197b5f63ed1fe63079e16723ccd4daba2528529311508de6072c"
+  },
+  "trainers_on_machine_at_check": 0,
+  "checked": "2026-12-21T04:47:24"
+}

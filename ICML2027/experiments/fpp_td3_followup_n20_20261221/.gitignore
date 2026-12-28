@@ -1,0 +1,8 @@
+outputs/precheck/
+outputs/precheck_cpu/
+outputs/timing/
+outputs/runs/
+outputs/logs/
+outputs/launcher_status*.json
+outputs/aborted_*/
+__pycache__/

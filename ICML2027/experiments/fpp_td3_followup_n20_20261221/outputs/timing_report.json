@@ -1,0 +1,36 @@
+{
+  "device": "cuda",
+  "seed": 11,
+  "window_steps": [
+    20000,
+    40000
+  ],
+  "threads": 1,
+  "runs": {
+    "her_base": {
+      "steps_per_sec": 128.21745680674422,
+      "ms_per_step": 7.79925,
+      "seconds": 155.985
+    },
+    "utd4": {
+      "steps_per_sec": 32.86446693834626,
+      "ms_per_step": 30.428,
+      "seconds": 608.56
+    },
+    "saber_base": {
+      "steps_per_sec": 75.21285237221338,
+      "ms_per_step": 13.2956,
+      "seconds": 265.912
+    }
+  },
+  "step_time_ratios": {
+    "utd4_over_her": 3.9014007757156137,
+    "saber_over_her": 1.7047280187197489,
+    "utd4_over_saber": 2.2885766719817084
+  },
+  "her_utd4_step_time_at_least_saber": true,
+  "other_trainers_at_start": 0,
+  "gpu_compute_processes_at_start": 0,
+  "forced": false,
+  "checked": "2026-12-27T09:03:02"
+}
