@@ -1,7 +1,9 @@
 # SABER Drawer Assignment Handoff
 
 This branch contains the executable code for the three cohorts below, plus
-compact results for completed cohorts: [`drawerclose_sac`](results/drawerclose_sac/README.md).
+compact results for completed cohorts:
+[`draweropen_sac`](results/draweropen_sac/README.md) and
+[`drawerclose_sac`](results/drawerclose_sac/README.md).
 Assign each **entire cohort** to one physical host. Confirm ownership
 before launching so that the original queue does not repeat the same cohort.
 
