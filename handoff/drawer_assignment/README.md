@@ -1,7 +1,8 @@
 # SABER Drawer Assignment Handoff
 
-This branch contains the executable code, not results, for the three cohorts
-below. Assign each **entire cohort** to one physical host. Confirm ownership
+This branch contains the executable code for the three cohorts below, plus
+compact results for completed cohorts: [`drawerclose_sac`](results/drawerclose_sac/README.md).
+Assign each **entire cohort** to one physical host. Confirm ownership
 before launching so that the original queue does not repeat the same cohort.
 
 | Select with | Benchmark / backbone | Seeds per arm | Steps per run |
