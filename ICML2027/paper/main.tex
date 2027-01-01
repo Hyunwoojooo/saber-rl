@@ -1,0 +1,160 @@
+% SABER, ICML 2027 submission draft (English).
+% Style files are the official icml2027.zip (dated 2026-12-02), unmodified.
+% So far this file holds the title, abstract and introduction. The abstract
+% follows the Korean draft v10 (ICML2027/paper_draft/icml2027_draft_ko_v10_20261229.md)
+% and the introduction follows v12 (icml2027_draft_ko_v12_20261231.md).
+
+\documentclass{article}
+
+% Submit with pdfLaTeX. XeTeX-based engines (e.g. Tectonic) need T1 encoding,
+% otherwise the style's Times falls back to Latin Modern.
+\usepackage{iftex}
+\ifXeTeX\usepackage[T1]{fontenc}\fi
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Blind version for review. Use [accepted] for the camera-ready copy.
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\icmltitlerunning{SABER: Reallocating Critic Loss by Local Replay Support}
+
+\begin{document}
+
+\twocolumn[
+  % Working title, translated from the Korean draft.
+  \icmltitle{SABER: Reallocating Critic Loss after Hindsight Relabeling \\
+    by Local Replay Support at Policy Actions}
+
+  % Placeholders. The style file hides author information in the blind version.
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author(s)}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author(s)}{anonymous@example.com}
+
+  \icmlkeywords{goal-conditioned reinforcement learning, hindsight experience replay, actor-critic}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+% One paragraph, 4--6 sentences (ICML 2027 author instructions).
+% Result numbers: seeds 1--5 in each of nine conditions; 95% percentile
+% bootstrap intervals of the paired SABER - HER AUC
+% difference. Sources are listed at the end of the Korean draft.
+\begin{abstract}
+  Hindsight Experience Replay (HER) creates learning signals in sparse-reward
+  environments by relabeling failed experience with goals that were actually
+  achieved, but standard HER weights every sample in a minibatch equally in the
+  critic loss.
+  In off-policy actor--critic methods, however, the critic is trained at past
+  actions while the actor uses it at actions chosen by the current policy, and
+  whether past experience exists near these policy actions varies from sample to
+  sample.
+  Motivated by this gap, we propose Support-Conditioned Adaptive Bellman Error
+  Reweighting (SABER), which checks whether each sample has \emph{replay
+  support}: past experience in the same local situation (state, goal, and
+  remaining time) whose action is close to the current policy action.
+  SABER assigns higher critic-loss weights to samples with replay support than
+  to the rest, while leaving HER's sampling, goal relabeling, Bellman targets,
+  actor updates, and number of updates unchanged.
+  Across nine conditions (three robotic manipulation tasks, three actor--critic
+  algorithms, five seeds each), SABER achieves a higher mean success AUC than
+  HER in eight, with a 95\% confidence interval of the difference that excludes
+  zero in four, and 41 of 45 runs reach a 90\% evaluation success rate at least
+  once, compared with 32 for HER.
+  These results show that reallocating the critic loss according to local
+  replay support at policy actions can, by itself, improve the learning
+  performance of HER.
+\end{abstract}
+
+% Follows the introduction of the Korean draft v12
+% (ICML2027/paper_draft/icml2027_draft_ko_v12_20261231.md), paragraph by paragraph.
+% Counts in the results paragraph: SABER vs HER, seeds 1--5 in each of nine
+% conditions; assignment comparison, seeds 1--10 in each of nine conditions
+% (report.json of each *_saber_vs_random_vs_td_topk cohort).
+\section{Introduction}
+
+In sparse-reward goal-conditioned reinforcement learning, signals that are
+useful for improving the policy are hard to obtain early in training, when few
+experiences reach the goal.
+Hindsight Experience Replay (HER) relabels past experience with goals that the
+agent actually achieved, so that experience that failed to reach its original
+goal is also used for learning~\citep{andrychowicz2017her}.
+
+When HER assigns different goals to the same transition, the recorded action
+stays the same, but the action chosen by the current policy can change.
+The action chosen under one goal may have been taken before in similar
+situations, while the action chosen under another goal may have no such record.
+We describe whether experience collected in similar situations backs the
+current policy action as \emph{local replay support}.
+
+In off-policy actor--critic methods, the critic is trained at actions taken in
+the past, while the actor uses the critic's value estimates at actions chosen
+by the current policy.
+When experience near the current policy action is scarce, the value that the
+actor relies on can still depend on extrapolation even if the Bellman error at
+past actions is reduced~\citep{fujimoto2019bcq,kumar2019bear}.
+Standard HER-based actor--critic methods nevertheless give every sample the
+same weight in the critic loss, regardless of this difference.
+We test whether policy performance improves when samples for which experience
+near the current policy action has been confirmed receive a larger share of
+critic learning.
+
+To this end, we propose Support-Conditioned Adaptive Bellman Error Reweighting
+(SABER).
+For each sample, SABER retrieves similar experience according to the sample's
+state, relabeled goal, and remaining time.
+If the number of retrieved experiences meets a threshold and at least one of
+them falls in the same action bin as the current policy action, SABER assigns
+a higher weight to the critic loss of that sample.
+The current policy action is used only for this support check, and the Bellman
+error is computed at the action recorded in the sample.
+SABER keeps HER's goal relabeling, uniform sampling, Bellman target
+construction, actor update rule, and number of updates per environment step,
+and it requires no additional learned model.
+
+We evaluate SABER in nine conditions that combine three robotic manipulation
+tasks with three actor--critic algorithms, with five seeds per condition, and
+SABER attains a higher mean success AUC than standard HER in eight of them.
+In a separate 10-seed controlled experiment that holds fixed both the rule
+determining how many samples receive the higher weight and the relative
+weight, SABER attains a higher mean AUC than random assignment
+(Context-Eligible Random) in all nine conditions and than TD-error-based
+assignment (TD-error Top-$k$) in seven.
+However, the statistical evidence supporting these differences in individual
+conditions is limited.
+
+Our main contributions are as follows.
+\begin{itemize}
+  \item \textbf{Method.} We propose SABER, which reweights the critic loss of
+    already sampled transitions using the local replay support of the current
+    policy action under the relabeled goal.
+  \item \textbf{Weight Assignment Analysis.} Through controlled experiments
+    that hold fixed the rule determining how many samples receive the higher
+    weight and the relative weight, we quantify the performance differences
+    between support-based assignment and random and TD-error-based assignment,
+    together with their uncertainty.
+  \item \textbf{Empirical Evaluation.} We evaluate SABER on three robotic
+    manipulation tasks with three actor--critic algorithms, and examine its
+    performance and scope of applicability through comparisons with standard
+    HER and existing prioritized replay methods and through a hyperparameter
+    sensitivity analysis.
+\end{itemize}
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\end{document}

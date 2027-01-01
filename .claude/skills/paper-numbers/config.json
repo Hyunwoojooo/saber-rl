@@ -1,7 +1,8 @@
 {
   "tex": [
     "paper/main_final.tex",
-    "paper/technical_supplement.tex"
+    "paper/technical_supplement.tex",
+    "ICML2027/paper/main.tex"
   ],
   "canonical_pdf": "paper/SABER_Support_Conditioned_Adaptive_Bellman_Error_Reweighting.pdf",
   "sources": [
